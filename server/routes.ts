@@ -5988,7 +5988,7 @@ Requirements: No text, podcast cover style, square format, professional, welcomi
           faqs.push({
             category: "Eligibility",
             question: `Who is eligible for hospice care from ${name}?`,
-            answer: `${name} provides hospice care for patients with a life expectancy of six months or less as certified by a physician. Our services focus on comfort, dignity, and quality of life. Medicare, Medicaid, and most insurance plans cover hospice care.`
+            answer: `${name} provides hospice care for patients with a life expectancy of six months or less as certified by a physician. Its services focus on comfort, dignity, and quality of life. Contact ${name} directly to confirm which insurance plans it accepts and whether they cover the services you need.`
           });
         }
         

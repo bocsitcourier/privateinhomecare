@@ -45,7 +45,7 @@ const faqs = [
   },
   {
     question: "Does Medicare cover hospice care in Massachusetts?",
-    answer: "Yes, Medicare covers hospice care 100% for eligible patients with a terminal illness and a life expectancy of six months or less. This includes doctor services, nursing care, medical equipment, supplies, medications for symptom control, and short-term inpatient care."
+    answer: "Coverage depends on eligibility, the hospice provider, and the services involved. Contact the hospice provider or Medicare directly to confirm which services your plan covers and any out-of-pocket costs."
   },
   {
     question: "Can hospice care be provided at home?",

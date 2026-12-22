@@ -131,7 +131,7 @@ export const SERVICE_FAQS: Record<string, ServiceFAQ[]> = {
     },
     {
       question: "Is respite care covered by insurance or Medicare?",
-      answer: "Medicare typically covers limited respite care for hospice patients. Some long-term care insurance policies include respite benefits. While most respite care is private pay, we can help you explore potential coverage options and veterans' benefits."
+      answer: "Coverage depends on the type of respite care, care setting, eligibility, and your plan. Contact your insurer and, if hospice is involved, the hospice provider to confirm what is covered and any out-of-pocket costs. Our in-home respite care is private pay; contact us for rates."
     }
   ],
   "live-in-care": [
@@ -209,7 +209,7 @@ export const SERVICE_FAQS: Record<string, ServiceFAQ[]> = {
     },
     {
       question: "Is hospice care covered by insurance?",
-      answer: "Our companion and personal care services are private pay, though some long-term care insurance policies may cover them. We help families understand their coverage options during consultations and provide documentation for reimbursement."
+      answer: "Our non-medical companion and personal care services are separate from hospice medical care and are private pay. Contact the hospice provider and your insurer directly to confirm coverage for hospice services and any out-of-pocket costs."
     }
   ]
 };

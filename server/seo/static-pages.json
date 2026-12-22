@@ -2748,115 +2748,6 @@
   "jsonLd": [
    {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": "https://privateinhomecaregiver.com/#website",
-    "name": "Private InHome CareGiver",
-    "url": "https://privateinhomecaregiver.com",
-    "description": "Massachusetts' trusted private pay in-home senior care provider. We offer personal care, companionship, homemaking, and dementia care services for seniors throughout the Commonwealth.",
-    "inLanguage": "en-US",
-    "potentialAction": {
-     "@type": "SearchAction",
-     "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": "https://privateinhomecaregiver.com/facilities?search={search_term_string}"
-     },
-     "query-input": "required name=search_term_string"
-    },
-    "publisher": {
-     "@type": "Organization",
-     "@id": "https://privateinhomecaregiver.com/#organization",
-     "name": "Private InHome CareGiver"
-    }
-   },
-   {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-     {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://privateinhomecaregiver.com/"
-     },
-     {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Care Options",
-      "item": "https://privateinhomecaregiver.com/care-options"
-     },
-     {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Hospice & Palliative Care in Massachusetts",
-      "item": "https://privateinhomecaregiver.com/hospice-palliative-care/massachusetts"
-     }
-    ]
-   },
-   {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-     {
-      "@type": "Question",
-      "name": "What is the difference between hospice and palliative care?",
-      "acceptedAnswer": {
-       "@type": "Answer",
-       "text": "Palliative care focuses on providing relief from symptoms and improving quality of life at any stage of a serious illness, often alongside curative treatments. Hospice care is a type of palliative care for those with a terminal illness and a life expectancy of six months or less, focusing entirely on comfort rather than cure."
-      }
-     },
-     {
-      "@type": "Question",
-      "name": "Does Medicare cover hospice care in Massachusetts?",
-      "acceptedAnswer": {
-       "@type": "Answer",
-       "text": "Yes, Medicare covers hospice care 100% for eligible patients with a terminal illness and a life expectancy of six months or less. This includes doctor services, nursing care, medical equipment, supplies, medications for symptom control, and short-term inpatient care."
-      }
-     },
-     {
-      "@type": "Question",
-      "name": "Can hospice care be provided at home?",
-      "acceptedAnswer": {
-       "@type": "Answer",
-       "text": "Yes, most hospice care in Massachusetts is provided in the patient's home. Hospice teams visit regularly to provide medical care, pain management, emotional support, and help with daily activities. This allows patients to spend their final months in comfortable, familiar surroundings."
-      }
-     },
-     {
-      "@type": "Question",
-      "name": "How do I know when it's time for hospice care?",
-      "acceptedAnswer": {
-       "@type": "Answer",
-       "text": "Signs that hospice may be appropriate include: frequent hospitalizations, progressive decline despite treatment, desire to focus on comfort over cure, difficulty with daily activities, significant weight loss, or when a physician estimates life expectancy of six months or less."
-      }
-     },
-     {
-      "@type": "Question",
-      "name": "What support is available for family caregivers during hospice?",
-      "acceptedAnswer": {
-       "@type": "Answer",
-       "text": "Hospice programs provide comprehensive family support including respite care (temporary relief for caregivers), grief counseling, spiritual support, education on caregiving, and bereavement services for up to 13 months after the patient's passing."
-      }
-     }
-    ]
-   },
-   {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "Hospice & Palliative Care Guidance – Massachusetts",
-    "serviceType": "End-of-Life Senior Care",
-    "provider": {
-     "@type": "Organization",
-     "name": "Private InHome CareGiver",
-     "url": "https://privateinhomecaregiver.com"
-    },
-    "areaServed": {
-     "@type": "State",
-     "name": "Massachusetts"
-    },
-    "description": "Find hospice and palliative care providers in Massachusetts. Learn about end-of-life care options and private pay in-home support for families.",
-    "url": "https://privateinhomecaregiver.com/hospice-palliative-care/massachusetts"
-   },
-   {
-    "@context": "https://schema.org",
     "@type": [
      "HomeHealthCareService",
      "LocalBusiness",
@@ -2972,9 +2863,118 @@
       ".speakable"
      ]
     }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://privateinhomecaregiver.com/#website",
+    "name": "Private InHome CareGiver",
+    "url": "https://privateinhomecaregiver.com",
+    "description": "Massachusetts' trusted private pay in-home senior care provider. We offer personal care, companionship, homemaking, and dementia care services for seniors throughout the Commonwealth.",
+    "inLanguage": "en-US",
+    "potentialAction": {
+     "@type": "SearchAction",
+     "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://privateinhomecaregiver.com/facilities?search={search_term_string}"
+     },
+     "query-input": "required name=search_term_string"
+    },
+    "publisher": {
+     "@type": "Organization",
+     "@id": "https://privateinhomecaregiver.com/#organization",
+     "name": "Private InHome CareGiver"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://privateinhomecaregiver.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Care Options",
+      "item": "https://privateinhomecaregiver.com/care-options"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Hospice & Palliative Care in Massachusetts",
+      "item": "https://privateinhomecaregiver.com/hospice-palliative-care/massachusetts"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "What is the difference between hospice and palliative care?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Palliative care focuses on providing relief from symptoms and improving quality of life at any stage of a serious illness, often alongside curative treatments. Hospice care is a type of palliative care for those with a terminal illness and a life expectancy of six months or less, focusing entirely on comfort rather than cure."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Does Medicare cover hospice care in Massachusetts?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Coverage depends on eligibility, the hospice provider, and the services involved. Contact the hospice provider or Medicare directly to confirm which services your plan covers and any out-of-pocket costs."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can hospice care be provided at home?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes, most hospice care in Massachusetts is provided in the patient's home. Hospice teams visit regularly to provide medical care, pain management, emotional support, and help with daily activities. This allows patients to spend their final months in comfortable, familiar surroundings."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do I know when it's time for hospice care?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Signs that hospice may be appropriate include: frequent hospitalizations, progressive decline despite treatment, desire to focus on comfort over cure, difficulty with daily activities, significant weight loss, or when a physician estimates life expectancy of six months or less."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What support is available for family caregivers during hospice?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Hospice programs provide comprehensive family support including respite care (temporary relief for caregivers), grief counseling, spiritual support, education on caregiving, and bereavement services for up to 13 months after the patient's passing."
+      }
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Hospice & Palliative Care Guidance – Massachusetts",
+    "serviceType": "End-of-Life Senior Care",
+    "provider": {
+     "@type": "Organization",
+     "name": "Private InHome CareGiver",
+     "url": "https://privateinhomecaregiver.com"
+    },
+    "areaServed": {
+     "@type": "State",
+     "name": "Massachusetts"
+    },
+    "description": "Find hospice and palliative care providers in Massachusetts. Learn about end-of-life care options and private pay in-home support for families.",
+    "url": "https://privateinhomecaregiver.com/hospice-palliative-care/massachusetts"
    }
   ],
-  "body": "<h1>Hospice &amp; Palliative Care in Massachusetts</h1><p><a href=\"/consultation\">Get in touch</a></p><p><a href=\"/apply\">Find a job</a></p><p>Massachusetts has over 80 hospice providers offering compassionate end-of-life care. Whether you're exploring options for yourself or a loved one, we're here to help you understand your choices and find the support your family needs.</p><p><a href=\"/consultation\">Get Free Care Advice</a></p><p>Covered</p><p>100% for eligible patients</p><p>$150-$500</p><p>per visit for additional care</p><p>Statewide</p><p>Licensed hospice programs</p><h2>Understanding Hospice Care</h2><p>Hospice care is a specialized form of healthcare that focuses on providing comfort, dignity, and quality of life for individuals facing a life-limiting illness. Rather than pursuing aggressive treatments aimed at cure, hospice emphasizes pain management, symptom control, and emotional support.</p><p>In Massachusetts, hospice programs are licensed by the Department of Public Health and typically provide care in the patient's home, though some facilities offer inpatient hospice units for those who need more intensive symptom management.</p><h3>Hospice Services Include:</h3><ul><li>Pain and symptom management</li><li>Nursing care and medical visits</li><li>Medical equipment and supplies</li><li>Medications for comfort</li><li>Spiritual and emotional counseling</li><li>Social work services</li><li>Bereavement support for families</li><li>24/7 on-call nurse availability</li></ul><h2>Understanding Palliative Care</h2><p>Palliative care is appropriate at any stage of a serious illness and can be provided alongside curative treatment. It focuses on improving quality of life by addressing physical symptoms, emotional distress, and practical concerns.</p><h3>Palliative Care Services:</h3><ul><li>Expert symptom management</li><li>Care coordination</li><li>Advance care planning</li><li>Emotional and psychological support</li><li>Family meetings and communication</li><li>Goals of care discussions</li><li>Connection to community resources</li><li>Support alongside curative treatment</li></ul><h2>Find Hospice Providers by City</h2><p><a href=\"/facilities/hospice\">Browse All Hospice Providers</a></p><h3>In-Home Hospice Support</h3><p>Our personal care assistants can provide supplemental support alongside hospice care, helping with daily activities, companionship, and giving family caregivers much-needed respite.</p><p><a href=\"/quiz/hospice-palliative-care-assessment\">Take Care Assessment</a></p><h3>Signs It May Be Time for Hospice</h3><ul><li>Frequent hospitalizations or ER visits</li><li>Declining function despite treatment</li><li>Desire to focus on comfort and quality of life</li><li>Physician estimates 6 months or less</li></ul><h2>Hospice vs. Palliative Care: Key Differences</h2><h2>Frequently Asked Questions</h2><p>Palliative care focuses on providing relief from symptoms and improving quality of life at any stage of a serious illness, often alongside curative treatments. Hospice care is a type of palliative care for those with a terminal illness and a life expectancy of six months or less, focusing entirely on comfort rather than cure.</p><p>Yes, Medicare covers hospice care 100% for eligible patients with a terminal illness and a life expectancy of six months or less. This includes doctor services, nursing care, medical equipment, supplies, medications for symptom control, and short-term inpatient care.</p><p>Yes, most hospice care in Massachusetts is provided in the patient's home. Hospice teams visit regularly to provide medical care, pain management, emotional support, and help with daily activities. This allows patients to spend their final months in comfortable, familiar surroundings.</p><p>Signs that hospice may be appropriate include: frequent hospitalizations, progressive decline despite treatment, desire to focus on comfort over cure, difficulty with daily activities, significant weight loss, or when a physician estimates life expectancy of six months or less.</p><p>Hospice programs provide comprehensive family support including respite care (temporary relief for caregivers), grief counseling, spiritual support, education on caregiving, and bereavement services for up to 13 months after the patient's passing.</p><h2>Explore Other Care Options</h2><h2>Need Help Finding Hospice Care?</h2><p>Our compassionate care advisors can help you understand hospice and palliative care options, navigate Medicare coverage, and find the right support for your family—at no cost to you.</p><p><a href=\"/consultation\">Schedule Free Consultation</a></p>"
+  "body": "<h1>Hospice &amp; Palliative Care in Massachusetts</h1><p><a href=\"/consultation\">Get in touch</a></p><p><a href=\"/apply\">Find a job</a></p><p>Massachusetts has over 80 hospice providers offering compassionate end-of-life care. Whether you're exploring options for yourself or a loved one, we're here to help you understand your choices and find the support your family needs.</p><p><a href=\"/consultation\">Get Free Care Advice</a></p><p>Covered</p><p>100% for eligible patients</p><p>$150-$500</p><p>per visit for additional care</p><p>Statewide</p><p>Licensed hospice programs</p><h2>Understanding Hospice Care</h2><p>Hospice care is a specialized form of healthcare that focuses on providing comfort, dignity, and quality of life for individuals facing a life-limiting illness. Rather than pursuing aggressive treatments aimed at cure, hospice emphasizes pain management, symptom control, and emotional support.</p><p>In Massachusetts, hospice programs are licensed by the Department of Public Health and typically provide care in the patient's home, though some facilities offer inpatient hospice units for those who need more intensive symptom management.</p><h3>Hospice Services Include:</h3><ul><li>Pain and symptom management</li><li>Nursing care and medical visits</li><li>Medical equipment and supplies</li><li>Medications for comfort</li><li>Spiritual and emotional counseling</li><li>Social work services</li><li>Bereavement support for families</li><li>24/7 on-call nurse availability</li></ul><h2>Understanding Palliative Care</h2><p>Palliative care is appropriate at any stage of a serious illness and can be provided alongside curative treatment. It focuses on improving quality of life by addressing physical symptoms, emotional distress, and practical concerns.</p><h3>Palliative Care Services:</h3><ul><li>Expert symptom management</li><li>Care coordination</li><li>Advance care planning</li><li>Emotional and psychological support</li><li>Family meetings and communication</li><li>Goals of care discussions</li><li>Connection to community resources</li><li>Support alongside curative treatment</li></ul><h2>Find Hospice Providers by City</h2><p><a href=\"/facilities/hospice\">Browse All Hospice Providers</a></p><h3>In-Home Hospice Support</h3><p>Our personal care assistants can provide supplemental support alongside hospice care, helping with daily activities, companionship, and giving family caregivers much-needed respite.</p><p><a href=\"/quiz/hospice-palliative-care-assessment\">Take Care Assessment</a></p><h3>Signs It May Be Time for Hospice</h3><ul><li>Frequent hospitalizations or ER visits</li><li>Declining function despite treatment</li><li>Desire to focus on comfort and quality of life</li><li>Physician estimates 6 months or less</li></ul><h2>Hospice vs. Palliative Care: Key Differences</h2><h2>Frequently Asked Questions</h2><p>Palliative care focuses on providing relief from symptoms and improving quality of life at any stage of a serious illness, often alongside curative treatments. Hospice care is a type of palliative care for those with a terminal illness and a life expectancy of six months or less, focusing entirely on comfort rather than cure.</p><p>Coverage depends on eligibility, the hospice provider, and the services involved. Contact the hospice provider or Medicare directly to confirm which services your plan covers and any out-of-pocket costs.</p><p>Yes, most hospice care in Massachusetts is provided in the patient's home. Hospice teams visit regularly to provide medical care, pain management, emotional support, and help with daily activities. This allows patients to spend their final months in comfortable, familiar surroundings.</p><p>Signs that hospice may be appropriate include: frequent hospitalizations, progressive decline despite treatment, desire to focus on comfort over cure, difficulty with daily activities, significant weight loss, or when a physician estimates life expectancy of six months or less.</p><p>Hospice programs provide comprehensive family support including respite care (temporary relief for caregivers), grief counseling, spiritual support, education on caregiving, and bereavement services for up to 13 months after the patient's passing.</p><h2>Explore Other Care Options</h2><h2>Need Help Finding Hospice Care?</h2><p>Our compassionate care advisors can help you understand hospice and palliative care options, navigate Medicare coverage, and find the right support for your family—at no cost to you.</p><p><a href=\"/consultation\">Schedule Free Consultation</a></p>"
  },
  "/independent-living/massachusetts": {
   "title": "Independent Living in Massachusetts | Senior Communities",
