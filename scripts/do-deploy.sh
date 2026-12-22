@@ -82,6 +82,13 @@ else
 fi
 
 if [ "\$SKIP_BUILD" = "false" ]; then
+  # 1 GB RAM is not enough to install and build beside the running app: add swap for this step only.
+  if ! swapon --show=NAME --noheadings | grep -qx /swapfile.build; then
+    rm -f /swapfile.build
+    fallocate -l 1500M /swapfile.build && chmod 600 /swapfile.build && mkswap /swapfile.build >/dev/null && swapon /swapfile.build
+  fi
+  trap 'swapoff /swapfile.build 2>/dev/null; rm -f /swapfile.build' EXIT
+
   echo "--- npm ci ---"
   npm ci
   npm cache clean --force   # the server disk is small
