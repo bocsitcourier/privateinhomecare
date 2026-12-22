@@ -1,2 +1,2 @@
 - [SSR, auth, live env](ssr-auth-deploy.md) — canonical choice for city pages; live email/OAuth env missing; geo-block fails open
-- [SEO serving rules](seo-serving-rules.md) — empty pages came from API rate limit; live nginx filename; keep ratings; duplicate listings await owner
+- [SEO serving rules](seo-serving-rules.md) — empty pages came from API rate limit; live nginx filename; keep ratings; mismatched listings were hidden
