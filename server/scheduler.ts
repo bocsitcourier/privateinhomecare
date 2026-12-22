@@ -1,5 +1,5 @@
 import { storage } from "./storage";
-import { enrichFacility, createDataHash } from "./googlePlaces";
+import { enrichFacilityByPlaceId, createDataHash } from "./googlePlaces";
 
 const REFRESH_INTERVAL_DAYS = 90;
 const BATCH_SIZE = 5;
@@ -37,7 +37,8 @@ export async function runAutoRefresh(): Promise<void> {
 
       for (const facility of batch) {
         try {
-          const result = await enrichFacility(facility);
+          // Refresh the record the listing already points at; a new text search could pick a different business.
+          const result = await enrichFacilityByPlaceId({ id: facility.id, name: facility.name, googlePlaceId: facility.googlePlaceId! });
 
           if (result.success && result.data) {
             const newHash = createDataHash({

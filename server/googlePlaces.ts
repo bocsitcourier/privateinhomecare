@@ -1,5 +1,6 @@
 import type { Facility } from "@shared/schema";
 import crypto from "crypto";
+import { findMatch } from "../shared/places-match.cjs";
 
 const GOOGLE_PLACES_API_KEY = process.env.GOOGLE_PLACES_API_KEY;
 const PLACES_API_URL = "https://places.googleapis.com/v1/places:searchText";
@@ -164,7 +165,7 @@ export async function enrichFacility(facility: Facility): Promise<EnrichmentResu
             high: { latitude: 42.9, longitude: -69.9 },
           },
         },
-        maxResultCount: 1,
+        maxResultCount: 10,
       }),
     });
 
@@ -190,7 +191,16 @@ export async function enrichFacility(facility: Facility): Promise<EnrichmentResu
       };
     }
 
-    const place = data.places[0];
+    // Never take another business's record just because Google ranked it first.
+    const place = findMatch(facility, data.places, []);
+    if (!place) {
+      return {
+        facilityId: facility.id,
+        facilityName: facility.name,
+        success: false,
+        error: `No Google result matches this name and town (closest: ${data.places[0].displayName?.text})`,
+      };
+    }
     const isClosed = place.businessStatus === "CLOSED_PERMANENTLY" ? "yes" : "no";
     
     const photoUrls: string[] = [];
