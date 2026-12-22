@@ -12,3 +12,6 @@ description: Non-obvious decisions and live-server facts behind server-rendered 
 - The live DB was built from an older schema and lagged `shared/schema.ts`; compare columns and tables before trusting a feature works live. Dev had the same gaps, so dev-vs-live comparison does not reveal them.
 - Live server: apt has unmet dependencies (do not purge packages casually); podcast WAVs are most of the disk and exist only there.
 - Workspace secrets do not reach the live server; copy them into its systemd env file and restart. The workspace GOOGLE_CALLBACK_URL was malformed on 2026-12-22.
+- Packages added in Replit write `package-firewall.replit.internal` URLs into package-lock.json; the live server cannot resolve them, and a failed `npm ci` leaves node_modules wiped. Rewrite to registry.npmjs.org before deploying.
+- The 1 GB live server runs out of memory on `npm ci` without extra swap; the deploy script adds it temporarily.
+- Email is Gmail SMTP as of 2026-12-22 (earlier Resend notes are obsolete).
