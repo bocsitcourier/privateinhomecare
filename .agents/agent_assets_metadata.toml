@@ -1161,3 +1161,17 @@ mtime_ms = 1797963141393
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:2da58d33-a96a-49bc-b3d3-b4e631fa4161/572afdd6-5da1-4e24-a00f-b607bd088400/4d0469de-80ae-494a-be58-9143195a8280"
 storage_version_token = "1797963185083004"
 content_type = "text/csv"
+
+[[outputs]]
+id = "tBz8LoVA6GbDctHxa0RBM"
+uri = "file://listings_to_review.csv"
+type = "table"
+title = "Duplicate listings to review"
+description = "146 facility listings that appear to carry another business's Google record"
+logical_id = "a6219cbf-9430-4567-b114-afc71ae50acf"
+content_hash = "sha256:271096f23a5ca8ef5c45577f64c863993cdb6e78df6ab2c9e697b416592f07ea"
+size = 37934
+mtime_ms = 1797964292645
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:2da58d33-a96a-49bc-b3d3-b4e631fa4161/a6219cbf-9430-4567-b114-afc71ae50acf/e322894c-6e38-4d61-9b23-8b66f919ed2b"
+storage_version_token = "1797964941716950"
+content_type = "text/csv"
