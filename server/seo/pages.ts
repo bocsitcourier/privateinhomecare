@@ -3,6 +3,7 @@ import { storage } from "../storage";
 import { isFacilityIndexable } from "@shared/facility-seo";
 import { SERVICE_CONTENT } from "../../client/src/constants/serviceContent";
 import { activeLocations, publishedArticles, publishedFacilities, publishedPodcasts } from "./data";
+import { careCityPage, isCareType } from "./care-pages";
 import { BASE_URL, SITE_NAME, absoluteUrl, esc, link, list, paragraphs, truncate } from "./html";
 
 export interface SeoPage {
@@ -299,7 +300,10 @@ async function podcast(slug: string): Promise<SeoPage> {
 export async function renderSeoPage(pathname: string): Promise<SeoPage | null> {
   const path = pathname.replace(/\/+$/, "") || "/";
   const [first, second, ...rest] = path.slice(1).split("/");
-  if (rest.length) return null;
+  if (rest.length) {
+    if (rest.length > 1 || second !== "massachusetts" || !isCareType(first)) return null;
+    return (await careCityPage(first, rest[0], path)) ?? notFound(path);
+  }
 
   if (!second) {
     switch (first) {

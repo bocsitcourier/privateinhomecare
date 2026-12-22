@@ -29,6 +29,13 @@
       "when": 1797957954755,
       "tag": "0003_admin_email_password_reset",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797959758813,
+      "tag": "0004_schema_drift_additive",
+      "breakpoints": true
     }
   ]
 }
