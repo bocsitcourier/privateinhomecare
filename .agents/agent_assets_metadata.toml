@@ -1097,33 +1097,67 @@ id = "3MyCxmqeYlg2JagS8gBFX"
 uri = "file://audit_master_report.md"
 type = "text"
 title = "Master Audit Report — All 796 Facilities"
+logical_id = "b09c8dce-a9bd-4486-a684-b3eeecb3cfdd"
 
 [[outputs]]
 id = "gDJo4fOWO_gwrbh8VIYj1"
 uri = "file://audit_batch_1.json"
 type = "unspecified"
 title = "Batch 1 Raw Findings (A → Brockton Health Center)"
+logical_id = "7ec552c7-456f-4704-8cf2-900218a159bd"
 
 [[outputs]]
 id = "Hh1d_OPnXCC2ENzQUAQJo"
 uri = "file://audit_batch_2.json"
 type = "unspecified"
 title = "Batch 2 Raw Findings (Brockton Hospital → Family Care)"
+logical_id = "a581f366-7fbd-4754-a463-335718d32267"
 
 [[outputs]]
 id = "97hw0-W7VFjQbQoys_CW5"
 uri = "file://audit_batch_3.json"
 type = "unspecified"
 title = "Batch 3 Raw Findings (Fidelis Hospice → Maplewood Brewster)"
+logical_id = "0a801cff-543a-472a-be48-97270862e90e"
 
 [[outputs]]
 id = "FBUrhfKbXFgQdzaVQpq6K"
 uri = "file://audit_batch_4.json"
 type = "unspecified"
 title = "Batch 4 Raw Findings (Maplewood Mayflower → Salem Hospital)"
+logical_id = "960eb9d0-83bc-4265-8464-57c523e59ebd"
 
 [[outputs]]
 id = "YdPgD0fEnKLIi6EwLUawA"
 uri = "file://audit_batch_5.json"
 type = "unspecified"
 title = "Batch 5 Raw Findings (Salem Senior Living → Z)"
+logical_id = "e36fa639-cdbf-407b-a58b-5d2ec3784e35"
+
+[[outputs]]
+id = "IvYuvTxJ4QPDE9jVENGmb"
+uri = "file://seo_geo_gap_report.md"
+type = "text"
+title = "SEO + GEO gap report"
+description = "Prioritized findings from the live site audit"
+logical_id = "8b356775-2fdb-4500-be43-c1dac17ff6f0"
+content_hash = "sha256:553896e38426f04bc4ee445ea9e31f2d92839d569a4f952b73ef58a358fa76e7"
+size = 11261
+mtime_ms = 1797963178369
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:2da58d33-a96a-49bc-b3d3-b4e631fa4161/8b356775-2fdb-4500-be43-c1dac17ff6f0/c338c7ee-3fcc-45c2-98ea-5ae650a36505"
+storage_version_token = "1797963184332461"
+content_type = "text/markdown"
+
+[[outputs]]
+id = "-RIfa4a4FuAKvhvhBwEVW"
+uri = "file://seo_geo_audit_urls.csv"
+type = "table"
+title = "Affected URLs"
+description = "URL list behind the report's findings"
+logical_id = "572afdd6-5da1-4e24-a00f-b607bd088400"
+content_hash = "sha256:811ec4cfa69126a1e34a95ef0561dd10116b19dbe83ccfb79ba81943880d1825"
+size = 302174
+mtime_ms = 1797963141393
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:2da58d33-a96a-49bc-b3d3-b4e631fa4161/572afdd6-5da1-4e24-a00f-b607bd088400/4d0469de-80ae-494a-be58-9143195a8280"
+storage_version_token = "1797963185083004"
+content_type = "text/csv"
