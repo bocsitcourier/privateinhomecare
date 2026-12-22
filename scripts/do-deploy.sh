@@ -120,7 +120,7 @@ echo "nginx reloaded"
 
 echo "--- restart application ---"
 # Prefer systemd (deploy/install-systemd.sh); fall back to PM2 for legacy droplets.
-if systemctl list-unit-files | grep -q '^privateinhomecare\.service'; then
+if systemctl cat privateinhomecare.service >/dev/null 2>&1; then
   echo "Using systemd."
   systemctl restart privateinhomecare
   SUPERVISOR="systemd"
