@@ -23,6 +23,7 @@ export async function staticPage(path: string): Promise<SeoPage | null> {
   if (path === "/caregivers") {
     const caregivers = await activeCaregivers();
     noindex = !caregivers.length;
+    if (caregivers.length) body = body.replace(/<p>No caregivers found[^<]*<\/p>/, "");
     body += list(caregivers.map((c) => link(`/caregivers/${c.id}`, c.name)));
   }
   return { title: page.title, description: page.description, jsonLd: page.jsonLd, canonicalPath: path, noindex, body };
