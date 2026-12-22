@@ -148,7 +148,7 @@ export default function TransportationCityPage() {
   return (
     <>
       <Helmet>
-        <title>Senior Transportation {cityName} MA | Private Pay Non-Medical Rides | {county} County</title>
+        <title>{`Senior Transportation in ${cityName}, MA`}</title>
         <meta name="description" content={`Private pay senior transportation in ${cityName}, Massachusetts. Medical appointments, dialysis, shopping, wheelchair accessible vehicles. Door-through-door service in ${county} County. Free quote.`} />
         <meta name="keywords" content={`senior transportation ${cityName}, private pay elderly rides ${cityName} MA, wheelchair transport ${county} County, medical appointment rides ${cityName}, dialysis transportation ${cityName}`} />
         

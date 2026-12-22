@@ -14,7 +14,8 @@ const STATIC_PATHS = [
   ...["nursing-home", "assisted-living", "memory-care", "independent-living", "continuing-care", "hospice", "hospital"]
     .map((t) => `/facilities/${t}`),
   "/refer-a-friend", "/non-solicitation-policy",
-  ...Object.keys(careTypeDisplayNames).map((t) => `/${t}/massachusetts`),
+  ...["home-care", "assisted-living", "nursing-homes", "memory-care", "hospice-palliative-care", "independent-living",
+    ...Object.keys(careTypeDisplayNames)].map((t) => `/${t}/massachusetts`),
 ];
 
 export function registerSitemap(app: Express) {

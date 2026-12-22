@@ -60,7 +60,10 @@ function applyPage(template: string, raw: SeoPage): string {
     .replace('<div id="root"></div>', () => `<div id="root"><main class="container mx-auto px-4 py-8">${nav}${page.body}</main></div>`);
 }
 
-const PRIVATE_PATHS = ["/admin", "/forgot-password", "/reset-password"];
+const PRIVATE_PATHS = [
+  "/admin", "/forgot-password", "/reset-password", "/application-thank-you", "/intake", "/non-solicitation-agreement",
+  "/initial-assessment", "/caregiver-log", "/hipaa-acknowledgment", "/system-requirements",
+];
 
 /** Sends the app's HTML with per-page SEO tags and content. Used in development and production. */
 export async function sendPage(req: Request, res: Response, template: string): Promise<void> {

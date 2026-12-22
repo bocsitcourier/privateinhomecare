@@ -148,7 +148,7 @@ export default function ConciergeCityPage() {
   return (
     <>
       <Helmet>
-        <title>Senior Concierge Services {cityName} MA | Private Pay Errands & Appointments | {county} County</title>
+        <title>{`Senior Concierge Services in ${cityName}, MA`}</title>
         <meta name="description" content={`Private pay senior concierge services in ${cityName}, Massachusetts. Errand running, appointment coordination, medication management, shopping assistance for elderly in ${county} County. Local ${cityName} staff. Free consultation.`} />
         <meta name="keywords" content={`senior concierge ${cityName}, private pay errands ${cityName} MA, elderly shopping assistance ${county} County, appointment coordination ${cityName}, medication management ${cityName}`} />
         
