@@ -96,6 +96,9 @@ export function detectSQLInjection(req: Request, res: Response, next: NextFuncti
     '/api/admin/articles',
     '/api/admin/jobs',
     '/api/admin/pages',
+    // Passwords may contain "--" and similar; these handlers only use parameterized queries.
+    '/api/auth/login',
+    '/api/auth/reset-password',
   ];
   
   // Skip SQL injection detection for whitelisted content management endpoints

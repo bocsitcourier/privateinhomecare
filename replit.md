@@ -75,3 +75,10 @@ Each podcast episode can have audio generated on demand via Google Gemini TTS (`
 -   **Rich Text Editor**: TipTap.
 -   **Sanitization**: DOMPurify.
 -   **File Upload**: Multer.
+## Server-rendered SEO pages and admin sign-in
+
+- Public content pages get their title, meta tags, JSON-LD and body from `server/seo/`. A new public content type needs an entry there and in the sitemap.
+- `client/public/robots.txt` is the only robots file (nginx serves it directly on the live server).
+- Facilities that are permanently closed or have a description under 50 characters are kept out of the sitemap and marked noindex (`shared/facility-seo.ts`).
+- Admin sign-in: password, or Google (needs `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CALLBACK_URL`). Google and password-reset email only work for the email saved in Admin Profile. Reset email needs `RESEND_API_KEY` and `FROM_EMAIL`.
+- `migrations/0003_admin_email_password_reset.sql` is applied automatically at server startup.

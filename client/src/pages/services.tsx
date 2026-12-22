@@ -409,7 +409,7 @@ export default function ServicesPage() {
                   <span className="text-sm font-medium text-primary">Platinum Standard Care</span>
                 </div>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-                  Compassionate Home Care 
+                  Compassionate Home Care{" "}
                   <span className="text-primary block">Services</span>
                 </h1>
                 <p className="text-xl text-muted-foreground mb-8 leading-relaxed">

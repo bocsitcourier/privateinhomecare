@@ -507,7 +507,8 @@ export class MemStorage implements IStorage {
     const user: User = { 
       ...insertUser, 
       id,
-      passwordUpdatedAt: new Date()
+      passwordUpdatedAt: new Date(),
+      email: null,
     };
     this.users.set(id, user);
     return user;

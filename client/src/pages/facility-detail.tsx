@@ -45,6 +45,7 @@ import { SiGoogle } from "react-icons/si";
 
 import type { Facility, FacilityReview, FacilityFaq } from "@shared/schema";
 import { getFacilityTypeImage } from "@/constants/facilityTypeMedia";
+import { isFacilityIndexable } from "@shared/facility-seo";
 import { generateFacilityKeywords, generateFacilityMetaDescription } from "@/components/SEOHead";
 
 function generateGoogleMapsUrl(facility: Facility): string {
@@ -545,8 +546,8 @@ export default function FacilityDetailPage() {
         <meta name="keywords" content={seoKeywords.join(', ')} />
         <link rel="canonical" href={canonicalUrl} />
         
-        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-        <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        <meta name="robots" content={isFacilityIndexable(facility) ? "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" : "noindex, follow"} />
+        <meta name="googlebot" content={isFacilityIndexable(facility) ? "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" : "noindex, follow"} />
         
         <meta name="geo.region" content="US-MA" />
         <meta name="geo.placename" content={`${facility.city}, Massachusetts`} />

@@ -129,7 +129,8 @@ const WHY_CHOOSE_US = [
 
 export default function CityPage() {
   const [, params] = useRoute("/locations/:citySlug");
-  const citySlug = params?.citySlug || "";
+  const [, seniorCare] = useRoute("/senior-care/:city");
+  const citySlug = params?.citySlug || seniorCare?.city.replace(/-ma$/, "") || "";
   
   const cityName = citySlug
     .split("-")

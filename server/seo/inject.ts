@@ -1,0 +1,87 @@
+import type { Request, Response } from "express";
+import { renderSeoPage, type SeoPage } from "./pages";
+import { BASE_URL, SITE_NAME, absoluteUrl, esc } from "./html";
+
+// data-react-helmet lets the browser app replace these tags instead of duplicating them.
+const H = 'data-react-helmet="true"';
+
+function applyPage(template: string, page: SeoPage): string {
+  const robots = page.noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+  const url = absoluteUrl(page.canonicalPath === "/" ? "" : page.canonicalPath);
+  const image = absoluteUrl(page.image || "/og-default.jpg");
+  const meta = (attr: "name" | "property", key: string, value: string) => `<meta ${attr}="${key}" content="${esc(value)}" ${H}>`;
+
+  const head = [
+    `<title ${H}>${esc(page.title)}</title>`,
+    meta("name", "description", page.description),
+    meta("name", "robots", robots),
+    meta("name", "googlebot", robots),
+    meta("name", "bingbot", robots),
+    `<link rel="canonical" href="${esc(url)}" ${H}>`,
+    meta("property", "og:title", page.title),
+    meta("property", "og:description", page.description),
+    meta("property", "og:url", url),
+    meta("property", "og:type", page.ogType || "website"),
+    meta("property", "og:image", image),
+    meta("property", "og:site_name", SITE_NAME),
+    meta("property", "og:locale", "en_US"),
+    meta("name", "twitter:card", "summary_large_image"),
+    meta("name", "twitter:title", page.title),
+    meta("name", "twitter:description", page.description),
+    meta("name", "twitter:image", image),
+    ...(page.jsonLd ?? []).map(
+      (schema) => `<script type="application/ld+json" ${H}>${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>`,
+    ),
+  ].join("\n    ");
+
+  const nav =
+    `<nav><a href="/">Home</a> <a href="/services">Services</a> <a href="/articles">Articles</a> ` +
+    `<a href="/facilities">Facilities</a> <a href="/locations">Locations</a> <a href="/podcasts">Podcasts</a> ` +
+    `<a href="/consultation">Request Care</a></nav>`;
+
+  return template
+    .replace(/<title>[\s\S]*?<\/title>\s*/i, "")
+    .replace(/<meta\s+(?:name="(?:description|robots|googlebot|bingbot|twitter:[^"]*)"|property="og:[^"]*")[^>]*>\s*/gi, "")
+    .replace(/<link\s+rel="canonical"[^>]*>\s*/i, "")
+    .replace("</head>", () => `    ${head}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root"><main class="container mx-auto px-4 py-8">${nav}${page.body}</main></div>`);
+}
+
+const PRIVATE_PATHS = ["/admin", "/forgot-password", "/reset-password"];
+
+/** Sends the app's HTML with per-page SEO tags and content. Used in development and production. */
+export async function sendPage(req: Request, res: Response, template: string): Promise<void> {
+  const path = req.originalUrl.split("?")[0];
+  let html = template;
+  let status = 200;
+
+  if (PRIVATE_PATHS.some((p) => path === p || path.startsWith(`${p}/`))) {
+    res.setHeader("X-Robots-Tag", "noindex, nofollow");
+    if (path === "/reset-password") {
+      // The reset link carries a secret: no third-party scripts may see this page's URL.
+      res.setHeader("Referrer-Policy", "no-referrer");
+      html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, (s) =>
+        /googletagmanager|gtag\(/.test(s) ? "" : s,
+      ).replace(/<noscript><iframe[\s\S]*?<\/noscript>/i, "");
+    }
+  } else {
+    try {
+      const page = await renderSeoPage(decodeURIComponent(path));
+      if (page?.redirect) return res.redirect(301, page.redirect);
+      if (page) {
+        status = page.status ?? 200;
+        html = applyPage(html, page);
+      } else {
+        html = html.replace(/(<link\s+rel="canonical"\s+href=")[^"]*("\s*\/?>)/i, (_m, a, b) =>
+          `${a}${esc(BASE_URL + path)}${b.replace(/\/?>$/, ` ${H} />`)}`,
+        );
+      }
+    } catch (error) {
+      // 503 tells crawlers to retry; browsers still load the app.
+      console.error("[SEO] Failed to render", path, error);
+      status = 503;
+    }
+  }
+
+  res.status(status).set({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" }).end(html);
+}

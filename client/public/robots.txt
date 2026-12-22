@@ -1,69 +1,40 @@
-# robots.txt for PrivateInHomeCareGiver
-# Massachusetts In-Home Care Platform
+# robots.txt for Private InHome CareGiver
+# Search and AI crawlers are welcome on all public pages.
+# One shared group: a bot-specific group would replace these rules for that bot.
 
-# General rules for all bots
 User-agent: *
-Allow: /
-Disallow: /admin
-Disallow: /admin/*
-Disallow: /api/admin/
-Disallow: /uploads/
-Disallow: /api/
-
-# Allow specific public API endpoints for crawlers
-Allow: /api/articles
-Allow: /api/facilities
-Allow: /api/videos
-Allow: /api/podcasts
-
-# Googlebot-specific rules
 User-agent: Googlebot
-Allow: /
-Disallow: /admin
-Disallow: /api/admin/
-
-# Google Images bot
 User-agent: Googlebot-Image
-Allow: /
-Disallow: /admin
-
-# Bingbot-specific rules
-User-agent: Bingbot
-Allow: /
-Disallow: /admin
-Disallow: /api/admin/
-
-# AI Crawlers for Generative AI SEO
-User-agent: GPTBot
-Allow: /
-Disallow: /admin
-Disallow: /api/admin/
-
-User-agent: ChatGPT-User
-Allow: /
-Disallow: /admin
-
+User-agent: Googlebot-News
 User-agent: Google-Extended
-Allow: /
-Disallow: /admin
-
-User-agent: anthropic-ai
-Allow: /
-Disallow: /admin
-
+User-agent: Google-InspectionTool
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
 User-agent: ClaudeBot
-Allow: /
-Disallow: /admin
-
+User-agent: Claude-Web
+User-agent: Applebot
+User-agent: DuckDuckBot
+User-agent: Slurp
+User-agent: Meta-ExternalAgent
+User-agent: FacebookBot
 User-agent: CCBot
+User-agent: YouBot
+User-agent: cohere-ai
 Allow: /
 Disallow: /admin
+Disallow: /api/admin/
+Disallow: /login
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /caregiver-log
+Disallow: /intake
+Disallow: /hipaa-acknowledgment
+Disallow: /non-solicitation-agreement
+Disallow: /initial-assessment
+Disallow: /application-thank-you
+Disallow: /system-requirements
 
-# Sitemap location
 Sitemap: https://privateinhomecaregiver.com/sitemap.xml
-
-# Crawl-delay for well-behaved bots
-Crawl-delay: 1
-
-# Host directive
-Host: https://privateinhomecaregiver.com

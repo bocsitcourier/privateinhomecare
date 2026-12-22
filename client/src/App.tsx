@@ -57,6 +57,8 @@ const FacilityDetailPage = lazy(() => import("@/pages/facility-detail"));
 const QuizPage = lazy(() => import("@/pages/quiz"));
 const AdminQuizLeads = lazy(() => import("@/pages/admin/quiz-leads"));
 const AdminArticles = lazy(() => import("@/pages/admin/articles"));
+const ForgotPasswordPage = lazy(() => import("@/pages/forgot-password"));
+const ResetPasswordPage = lazy(() => import("@/pages/reset-password"));
 const AdminVideos = lazy(() => import("@/pages/admin/videos"));
 const AdminPodcasts = lazy(() => import("@/pages/admin/podcasts"));
 const AgingResourcesPage = lazy(() => import("@/pages/aging-resources"));
@@ -114,6 +116,7 @@ function Router() {
         <Route path="/directory" component={DirectoryPage} />
         <Route path="/locations" component={DirectoryPage} />
         <Route path="/locations/:citySlug" component={CityPage} />
+        <Route path="/senior-care/:city" component={CityPage} />
         <Route path="/nursing-homes/massachusetts" component={NursingHomesPage} />
         <Route path="/assisted-living/massachusetts" component={AssistedLivingPage} />
         <Route path="/memory-care/massachusetts" component={MemoryCarePage} />
@@ -148,6 +151,8 @@ function Router() {
         <Route path="/refer-a-friend" component={ReferAFriendPage} />
         <Route path="/system-requirements" component={SystemRequirementsPDFPage} />
         <Route path="/quiz/:slug" component={QuizPage} />
+        <Route path="/forgot-password" component={ForgotPasswordPage} />
+        <Route path="/reset-password" component={ResetPasswordPage} />
         <Route path="/admin/quiz-leads" component={AdminQuizLeads} />
         <Route path="/admin/articles" component={AdminArticles} />
         <Route path="/admin/videos" component={AdminVideos} />
@@ -166,7 +171,8 @@ function Router() {
 
 function App() {
   const [location] = useLocation();
-  const isAdminRoute = location.startsWith('/admin');
+  const isAdminRoute =
+    location.startsWith('/admin') || location === '/forgot-password' || location === '/reset-password';
 
   return (
     <QueryClientProvider client={queryClient}>

@@ -22,6 +22,13 @@
       "when": 1770187463697,
       "tag": "0002_dark_mandrill",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797957954755,
+      "tag": "0003_admin_email_password_reset",
+      "breakpoints": true
     }
   ]
 }

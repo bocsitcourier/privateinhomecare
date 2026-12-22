@@ -38,10 +38,10 @@ export default function Hero() {
           </div>
           
           <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white mb-6 leading-[1.1] tracking-tight">
-            Compassionate
+            Compassionate{" "}
             <span className="block bg-gradient-to-r from-blue-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">
               In-Home Care
-            </span>
+            </span>{" "}
             <span className="block">for Your Family</span>
           </h1>
           

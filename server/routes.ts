@@ -72,6 +72,15 @@ function getOpenAI(): OpenAI {
   return _openaiInstance;
 }
 
+import { eq } from "drizzle-orm";
+import { users } from "@shared/schema";
+import { db } from "./db";
+import { registerSitemap } from "./seo/sitemap";
+import { applyAuthMigration } from "./auth/schema";
+import { signIn } from "./auth/sessions";
+import { registerGoogleAuth } from "./auth/google";
+import { registerPasswordReset } from "./auth/password-reset";
+
 declare module 'express-session' {
   interface SessionData {
     isAuthenticated?: boolean;
@@ -292,6 +301,15 @@ const passwordResetLimiter = rateLimit({
   handler: rateLimitHandler,
 });
 
+const resetSubmitLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 10,
+  message: { error: "Too many password reset attempts. Please try again in 1 hour." },
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: rateLimitHandler,
+});
+
 const generalApiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 100,
@@ -466,6 +484,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     next();
   });
   
+  await applyAuthMigration();
+
   // Seed admin user and demo articles on startup
   await seedAdminUser();
   await seedDemoArticles();
@@ -584,17 +604,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           return res.status(500).json({ error: "Session error. Please refresh and try again." });
         }
         
-        req.session.isAuthenticated = true;
-        req.session.userId = user.id;
-        
-        // Save session with callback to ensure it's persisted
-        req.session.save((err) => {
-          if (err) {
-            console.error("[AUTH] Session save error:", err);
-            return res.status(500).json({ error: "Login failed. Please try again." });
-          }
-          res.json({ success: true });
-        });
+        await signIn(req, user.id);
+        res.json({ success: true });
       } else {
         res.status(401).json({ error: "Invalid credentials" });
       }
@@ -690,6 +701,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ error: error.message });
     }
   });
+
+  app.get("/api/admin/profile", requireAuth, async (req, res) => {
+    const user = await storage.getUser(req.session.userId!);
+    res.json({ email: user?.email ?? "" });
+  });
+
+  // This email is the Google sign-in allowlist and receives reset links, so changing it needs the password.
+  app.put("/api/admin/profile/email", requireAuth, authLimiter, async (req, res) => {
+    const parsed = z.object({
+      email: z.string().trim().toLowerCase().email("Enter a valid email address").max(254),
+      currentPassword: z.string().min(1, "Current password is required"),
+    }).safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ error: parsed.error.errors[0].message });
+    try {
+      const user = await storage.getUser(req.session.userId!);
+      if (!user || !(await verifyPassword(parsed.data.currentPassword, user.password))) {
+        return res.status(400).json({ error: "Current password is incorrect" });
+      }
+      await db.update(users).set({ email: parsed.data.email }).where(eq(users.id, user.id));
+      res.json({ email: parsed.data.email });
+    } catch (error: any) {
+      console.error("[AUTH] Email update failed:", error.message);
+      res.status(500).json({ error: "Could not save the email address" });
+    }
+  });
+
+  registerGoogleAuth(app, generalApiLimiter);
+  registerPasswordReset(app, { forgotLimiter: passwordResetLimiter, resetLimiter: resetSubmitLimiter, hashPassword });
 
   app.post("/api/admin/profile/recovery-codes", requireAuth, async (req, res) => {
     try {
@@ -2903,372 +2942,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.redirect(301, "/locations");
   });
 
-  app.get("/robots.txt", (req, res) => {
-    const baseUrl = 'https://privateinhomecaregiver.com';
-    
-    const robotsTxt = `# robots.txt for Private InHome CareGiver
-# Massachusetts Private Pay In-Home Senior Care
-
-User-agent: *
-Allow: /
-Crawl-delay: 1
-
-# Sitemap
-Sitemap: ${baseUrl}/sitemap.xml
-
-# AI Context Files
-# llms.txt provides structured context for LLMs about this site
-# See: https://llmstxt.org
-LLMs: ${baseUrl}/llms.txt
-
-# ============================================
-# AI Search Engine Bots - FULL ACCESS GRANTED
-# For Generative Engine Optimization (GEO)
-# ============================================
-
-# OpenAI / ChatGPT
-User-agent: GPTBot
-Allow: /
-Crawl-delay: 2
-
-# OpenAI User Agent
-User-agent: ChatGPT-User
-Allow: /
-Crawl-delay: 2
-
-# Google AI / Bard / Gemini
-User-agent: Google-Extended
-Allow: /
-
-# Google Inspection Tool
-User-agent: Google-InspectionTool
-Allow: /
-
-# Perplexity AI
-User-agent: PerplexityBot
-Allow: /
-Crawl-delay: 2
-
-# Anthropic / Claude
-User-agent: ClaudeBot
-Allow: /
-Crawl-delay: 2
-User-agent: Claude-Web
-Allow: /
-Crawl-delay: 2
-
-# Microsoft / Bing AI
-User-agent: Bingbot
-Allow: /
-Crawl-delay: 1
-
-# Apple / Siri
-User-agent: Applebot
-Allow: /
-
-# Meta AI
-User-agent: FacebookBot
-Allow: /
-User-agent: Meta-ExternalAgent
-Allow: /
-
-# Common Crawl (AI training data)
-User-agent: CCBot
-Allow: /
-
-# You.com AI
-User-agent: YouBot
-Allow: /
-
-# Cohere AI
-User-agent: cohere-ai
-Allow: /
-
-# ============================================
-# Traditional Search Engine Bots
-# ============================================
-
-User-agent: Googlebot
-Allow: /
-Crawl-delay: 1
-
-User-agent: Googlebot-Image
-Allow: /
-
-User-agent: Googlebot-News
-Allow: /
-
-User-agent: Slurp
-Allow: /
-Crawl-delay: 1
-
-User-agent: DuckDuckBot
-Allow: /
-Crawl-delay: 1
-
-# ============================================
-# Blocked Paths (Admin & Internal)
-# ============================================
-
-User-agent: *
-Disallow: /admin
-Disallow: /admin/
-Disallow: /api/admin/
-Disallow: /login
-Disallow: /caregiver-log
-Disallow: /intake
-Disallow: /hipaa-acknowledgment
-Disallow: /non-solicitation-agreement
-Disallow: /initial-assessment
-Disallow: /application-thank-you
-Disallow: /system-requirements
-
-# Allow public API endpoints for structured data
-Allow: /api/articles
-Allow: /api/directory/locations
-Allow: /api/facilities
-Allow: /api/videos
-Allow: /api/podcasts
-`;
-    
-    res.header('Content-Type', 'text/plain');
-    res.send(robotsTxt);
-  });
-
-  // XML Sitemap Generation
-  app.get("/sitemap.xml", async (req, res) => {
-    try {
-      const baseUrl = 'https://privateinhomecaregiver.com';
-
-      // Get all locations from database
-      const allLocations = await storage.listMaLocations();
-      const cities = allLocations.map(loc => loc.slug);
-
-      const staticPages = [
-        { loc: '/', priority: '1.0', changefreq: 'weekly' },
-        { loc: '/services', priority: '0.9', changefreq: 'monthly' },
-        { loc: '/caregivers', priority: '0.8', changefreq: 'weekly' },
-        { loc: '/articles', priority: '0.8', changefreq: 'weekly' },
-        { loc: '/resources', priority: '0.7', changefreq: 'monthly' },
-        { loc: '/careers', priority: '0.8', changefreq: 'weekly' },
-        { loc: '/apply', priority: '0.7', changefreq: 'monthly' },
-        { loc: '/consultation', priority: '0.9', changefreq: 'monthly' },
-        { loc: '/privacy-policy', priority: '0.5', changefreq: 'yearly' },
-        { loc: '/terms-and-conditions', priority: '0.5', changefreq: 'yearly' },
-        { loc: '/aging-resources', priority: '0.7', changefreq: 'monthly' },
-        { loc: '/caregiver-resources', priority: '0.8', changefreq: 'weekly' },
-      ];
-
-      const articles = await storage.listArticles();
-      const publishedArticles = articles.filter(a => a.status === 'published');
-
-      const jobs = await storage.listJobs();
-      const publishedJobs = jobs.filter(j => j.status === 'published');
-
-      const caregivers = await storage.listCaregivers();
-      const activeCaregivers = caregivers.filter(c => c.status === 'active');
-
-      let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
-      xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
-
-      // Static pages
-      staticPages.forEach(page => {
-        xml += '  <url>\n';
-        xml += `    <loc>${baseUrl}${page.loc}</loc>\n`;
-        xml += `    <changefreq>${page.changefreq}</changefreq>\n`;
-        xml += `    <priority>${page.priority}</priority>\n`;
-        xml += '  </url>\n';
-      });
-
-      // Location pages (all 65 MA cities from database)
-      cities.forEach(slug => {
-        xml += '  <url>\n';
-        xml += `    <loc>${baseUrl}/locations/${slug}</loc>\n`;
-        xml += '    <changefreq>monthly</changefreq>\n';
-        xml += '    <priority>0.8</priority>\n';
-        xml += '  </url>\n';
-      });
-
-      // Article pages
-      publishedArticles.forEach(article => {
-        xml += '  <url>\n';
-        xml += `    <loc>${baseUrl}/articles/${article.slug}</loc>\n`;
-        if (article.updatedAt) {
-          xml += `    <lastmod>${new Date(article.updatedAt).toISOString()}</lastmod>\n`;
-        } else if (article.createdAt) {
-          xml += `    <lastmod>${new Date(article.createdAt).toISOString()}</lastmod>\n`;
-        }
-        xml += '    <changefreq>monthly</changefreq>\n';
-        xml += '    <priority>0.7</priority>\n';
-        xml += '  </url>\n';
-      });
-
-      // Note: Individual job anchors (#id) are NOT added to sitemap as fragment URLs cause Soft 404s
-
-      // Caregiver profile pages
-      activeCaregivers.forEach(caregiver => {
-        xml += '  <url>\n';
-        xml += `    <loc>${baseUrl}/caregivers/${caregiver.id}</loc>\n`;
-        xml += '    <changefreq>monthly</changefreq>\n';
-        xml += '    <priority>0.7</priority>\n';
-        xml += '  </url>\n';
-      });
-
-      // Facility Directory pages
-      xml += '  <url>\n';
-      xml += `    <loc>${baseUrl}/facilities</loc>\n`;
-      xml += '    <changefreq>weekly</changefreq>\n';
-      xml += '    <priority>0.9</priority>\n';
-      xml += '  </url>\n';
-
-      // Facility type pages
-      const facilityTypes = ['nursing-home', 'assisted-living', 'memory-care', 'independent-living', 'continuing-care', 'hospice', 'hospital'];
-      facilityTypes.forEach(type => {
-        xml += '  <url>\n';
-        xml += `    <loc>${baseUrl}/facilities/${type}</loc>\n`;
-        xml += '    <changefreq>weekly</changefreq>\n';
-        xml += '    <priority>0.8</priority>\n';
-        xml += '  </url>\n';
-      });
-
-      // Individual Facility pages (all 796+ facilities)
-      try {
-        const facilities = await storage.listFacilities({ status: 'published' });
-        facilities.forEach((facility: any) => {
-          xml += '  <url>\n';
-          xml += `    <loc>${baseUrl}/facility/${facility.slug}</loc>\n`;
-          // Use lastEnrichedAt if available (more accurate), fall back to updatedAt
-          const lastmod = facility.lastEnrichedAt || facility.updatedAt;
-          if (lastmod) {
-            xml += `    <lastmod>${new Date(lastmod).toISOString().split('T')[0]}</lastmod>\n`;
-          }
-          xml += '    <changefreq>weekly</changefreq>\n';
-          xml += '    <priority>0.8</priority>\n';
-          xml += '  </url>\n';
-        });
-      } catch (facilityError) {
-        console.warn('Could not add facilities to sitemap:', facilityError);
-      }
-
-      // Hospital finder page
-      xml += '  <url>\n';
-      xml += `    <loc>${baseUrl}/find-hospital</loc>\n`;
-      xml += '    <changefreq>weekly</changefreq>\n';
-      xml += '    <priority>0.8</priority>\n';
-      xml += '  </url>\n';
-
-      // Care options pages
-      const careOptions = ['home-care', 'assisted-living', 'nursing-homes', 'memory-care', 'hospice-palliative-care', 'independent-living'];
-      careOptions.forEach(option => {
-        xml += '  <url>\n';
-        xml += `    <loc>${baseUrl}/${option}/massachusetts</loc>\n`;
-        xml += '    <changefreq>monthly</changefreq>\n';
-        xml += '    <priority>0.8</priority>\n';
-        xml += '  </url>\n';
-      });
-
-      // Videos and Podcasts pages
-      xml += '  <url>\n';
-      xml += `    <loc>${baseUrl}/videos</loc>\n`;
-      xml += '    <changefreq>weekly</changefreq>\n';
-      xml += '    <priority>0.7</priority>\n';
-      xml += '  </url>\n';
-      
-      xml += '  <url>\n';
-      xml += `    <loc>${baseUrl}/podcasts</loc>\n`;
-      xml += '    <changefreq>weekly</changefreq>\n';
-      xml += '    <priority>0.7</priority>\n';
-      xml += '  </url>\n';
-
-      // Individual video detail pages
-      try {
-        const videos = await storage.listVideos();
-        videos.forEach((video: any) => {
-          if (video.slug) {
-            xml += '  <url>\n';
-            xml += `    <loc>${baseUrl}/videos/${video.slug}</loc>\n`;
-            if (video.publishedAt || video.createdAt) {
-              xml += `    <lastmod>${new Date(video.publishedAt || video.createdAt).toISOString().split('T')[0]}</lastmod>\n`;
-            }
-            xml += '    <changefreq>monthly</changefreq>\n';
-            xml += '    <priority>0.6</priority>\n';
-            xml += '  </url>\n';
-          }
-        });
-      } catch (_) {}
-
-      // Individual podcast detail pages
-      try {
-        const podcasts = await storage.listPodcasts();
-        podcasts.forEach((podcast: any) => {
-          if (podcast.slug) {
-            xml += '  <url>\n';
-            xml += `    <loc>${baseUrl}/podcasts/${podcast.slug}</loc>\n`;
-            if (podcast.publishedAt || podcast.createdAt) {
-              xml += `    <lastmod>${new Date(podcast.publishedAt || podcast.createdAt).toISOString().split('T')[0]}</lastmod>\n`;
-            }
-            xml += '    <changefreq>monthly</changefreq>\n';
-            xml += '    <priority>0.6</priority>\n';
-            xml += '  </url>\n';
-          }
-        });
-      } catch (_) {}
-
-      // Note: caregiver-resources and aging-resources are included in static pages above
-
-      // Quiz pages
-      const quizTypes = ['care-needs', 'caregiver-stress', 'daily-living', 'memory', 'fall-risk', 'medication', 'nutrition', 'social', 'financial', 'planning', 'caregiver-readiness', 'home-safety'];
-      quizTypes.forEach(quiz => {
-        xml += '  <url>\n';
-        xml += `    <loc>${baseUrl}/quiz/${quiz}</loc>\n`;
-        xml += '    <changefreq>monthly</changefreq>\n';
-        xml += '    <priority>0.6</priority>\n';
-        xml += '  </url>\n';
-      });
-
-      // Non-Medical Transportation pages
-      xml += '  <url>\n';
-      xml += `    <loc>${baseUrl}/non-medical-transportation/massachusetts</loc>\n`;
-      xml += '    <changefreq>monthly</changefreq>\n';
-      xml += '    <priority>0.8</priority>\n';
-      xml += '  </url>\n';
-
-      // Senior Concierge Services pages
-      xml += '  <url>\n';
-      xml += `    <loc>${baseUrl}/concierge-services/massachusetts</loc>\n`;
-      xml += '    <changefreq>monthly</changefreq>\n';
-      xml += '    <priority>0.8</priority>\n';
-      xml += '  </url>\n';
-
-      // Transportation city sub-pages
-      const transportCities = ['boston', 'worcester', 'springfield', 'cambridge', 'lowell', 'brockton', 'new-bedford', 'quincy', 'lynn', 'fall-river', 'newton', 'somerville', 'lawrence', 'framingham', 'haverhill', 'waltham', 'malden', 'brookline', 'plymouth', 'medford'];
-      transportCities.forEach(city => {
-        xml += '  <url>\n';
-        xml += `    <loc>${baseUrl}/non-medical-transportation/massachusetts/${city}</loc>\n`;
-        xml += '    <changefreq>monthly</changefreq>\n';
-        xml += '    <priority>0.7</priority>\n';
-        xml += '  </url>\n';
-      });
-
-      // Concierge city sub-pages
-      const conciergeCities = ['boston', 'worcester', 'springfield', 'cambridge', 'lowell', 'brockton', 'new-bedford', 'quincy', 'lynn', 'fall-river', 'newton', 'somerville', 'lawrence', 'framingham', 'haverhill', 'waltham', 'malden', 'brookline', 'plymouth', 'medford'];
-      conciergeCities.forEach(city => {
-        xml += '  <url>\n';
-        xml += `    <loc>${baseUrl}/concierge-services/massachusetts/${city}</loc>\n`;
-        xml += '    <changefreq>monthly</changefreq>\n';
-        xml += '    <priority>0.7</priority>\n';
-        xml += '  </url>\n';
-      });
-
-      xml += '</urlset>';
-
-      res.header('Content-Type', 'application/xml');
-      res.send(xml);
-    } catch (error: any) {
-      console.error('Error generating sitemap:', error);
-      res.status(500).send('Error generating sitemap');
-    }
-  });
+  registerSitemap(app);
 
   // ==========================================
   // LLMs.txt - AI System Context File
@@ -8847,20 +8521,6 @@ Return JSON with exactly these keys:
     if (!VALID_QUIZ_SLUGS.has(slug)) {
       const target = QUIZ_SLUG_MAP[slug] ?? '/';
       return res.redirect(301, target);
-    }
-    next();
-  });
-
-  // Article soft-404 fix — if the article doesn't exist in the DB,
-  // serve the SPA with a proper 404 HTTP status so Google stops indexing it
-  app.get('/articles/:slug', async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const article = await storage.getArticleBySlug(req.params.slug);
-      if (!article || article.status !== 'published') {
-        res.status(404);
-      }
-    } catch {
-      // DB error — let the request fall through normally
     }
     next();
   });

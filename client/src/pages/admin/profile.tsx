@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import PasswordInput from "@/components/PasswordInput";
+import AdminEmailCard from "@/components/admin/AdminEmailCard";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useToast } from "@/hooks/use-toast";
@@ -118,6 +120,8 @@ export default function AdminProfile() {
         </p>
       </div>
 
+      <AdminEmailCard />
+
       <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
@@ -138,8 +142,7 @@ export default function AdminProfile() {
                   <FormItem>
                     <FormLabel>Current Password</FormLabel>
                     <FormControl>
-                      <Input
-                        type="password"
+                      <PasswordInput
                         placeholder="Enter current password"
                         data-testid="input-current-password"
                         {...field}
@@ -157,8 +160,7 @@ export default function AdminProfile() {
                   <FormItem>
                     <FormLabel>New Password</FormLabel>
                     <FormControl>
-                      <Input
-                        type="password"
+                      <PasswordInput
                         placeholder="Enter new password (min 8 characters)"
                         data-testid="input-new-password"
                         {...field}
@@ -176,8 +178,7 @@ export default function AdminProfile() {
                   <FormItem>
                     <FormLabel>Confirm New Password</FormLabel>
                     <FormControl>
-                      <Input
-                        type="password"
+                      <PasswordInput
                         placeholder="Confirm new password"
                         data-testid="input-confirm-password"
                         {...field}

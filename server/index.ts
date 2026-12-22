@@ -15,6 +15,7 @@ import { preGenerateAllPodcastAudio } from "./generate-audio";
 import { promises as fsPromises } from "fs";
 import pathModule from "path";
 import { storage } from "./storage";
+import { isVerifiedCrawler } from "./seo/crawlers";
 
 const app = express();
 app.set('trust proxy', 1);
@@ -244,7 +245,12 @@ app.use(async (req, res, next) => {
   if (
     req.path === '/api/health' ||
     req.path === '/healthz' ||
-    req.path.startsWith('/uploads/')
+    req.path.startsWith('/uploads/') ||
+    // Crawl entry points are public everywhere.
+    req.path === '/robots.txt' ||
+    req.path === '/sitemap.xml' ||
+    req.path === '/llms.txt' ||
+    req.path.startsWith('/senior-care/')
   ) {
     return next();
   }
@@ -257,7 +263,7 @@ app.use(async (req, res, next) => {
 
   const { country, allowed } = await checkIPLocation(clientIP);
 
-  if (!allowed) {
+  if (!allowed && !(await isVerifiedCrawler(req.get('user-agent'), clientIP))) {
     console.warn(`[SECURITY] Access denied - Non-US IP: ${clientIP} from ${country}`);
     return res.status(403).json({
       error: 'Access denied',

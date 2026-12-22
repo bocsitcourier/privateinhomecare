@@ -1,0 +1,1 @@
+- [SSR, auth, live env](ssr-auth-deploy.md) — canonical choice for city pages; live email/OAuth env missing; geo-block fails open

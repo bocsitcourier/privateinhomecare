@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import { Helmet } from "react-helmet";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 import ReCAPTCHA from "react-google-recaptcha";
 import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import PasswordInput from "@/components/PasswordInput";
+import GoogleSignInButton from "@/components/GoogleSignInButton";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -306,9 +307,8 @@ export default function AdminPage() {
             <form onSubmit={handleLogin} className="space-y-6">
               <div className="space-y-2">
                 <Label htmlFor="password">Password</Label>
-                <Input
+                <PasswordInput
                   id="password"
-                  type="password"
                   autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -346,7 +346,13 @@ export default function AdminPage() {
                   Sign In
                 </Button>
               </div>
+              <p className="text-center">
+                <Link href="/forgot-password" className="text-sm text-primary underline">Forgot password?</Link>
+              </p>
             </form>
+            <div className="mt-6 border-t pt-6">
+              <GoogleSignInButton />
+            </div>
           </CardContent>
         </Card>
       </div>

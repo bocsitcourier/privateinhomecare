@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import PasswordInput from "@/components/PasswordInput";
 import { Label } from "@/components/ui/label";
 import { AlertCircle, Trash2 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -101,9 +101,8 @@ export default function AdminModal({ open, onClose }: AdminModalProps) {
             <form onSubmit={handleLogin} className="space-y-4 max-w-md mx-auto">
               <div>
                 <Label htmlFor="admin-password">Password</Label>
-                <Input
+                <PasswordInput
                   id="admin-password"
-                  type="password"
                   autoComplete="current-password"
                   value={password}
                   onChange={(e) => {
