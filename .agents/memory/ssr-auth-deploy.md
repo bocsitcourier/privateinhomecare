@@ -9,3 +9,6 @@ description: Non-obvious decisions and live-server facts behind server-rendered 
 - The GitHub daily DB backup was auto-disabled for inactivity and its server dumps were empty (20 bytes). Take and verify a pg_dump before any deploy that migrates.
 - Live facility descriptions are mostly under 50 chars while the dev DB's are long: the earlier rewrite never reached live. Dev data does not predict live SEO counts.
 - Browser testing was switched off for the session on 2026-12-22.
+- The live DB was built from an older schema and lagged `shared/schema.ts`; compare columns and tables before trusting a feature works live. Dev had the same gaps, so dev-vs-live comparison does not reveal them.
+- Live server: apt has unmet dependencies (do not purge packages casually); podcast WAVs are most of the disk and exist only there.
+- Workspace secrets do not reach the live server; copy them into its systemd env file and restart. The workspace GOOGLE_CALLBACK_URL was malformed on 2026-12-22.

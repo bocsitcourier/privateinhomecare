@@ -84,6 +84,7 @@ fi
 if [ "\$SKIP_BUILD" = "false" ]; then
   echo "--- npm ci ---"
   npm ci
+  npm cache clean --force   # the server disk is small
 
   # Snapshot the previous build so a failed/partial build can be rolled back.
   # Vite writes into dist/ in-place; if the build dies mid-write the running
@@ -170,7 +171,8 @@ REMOTE_SHA=$(ssh_cmd "git -C $SERVER_APP_DIR rev-parse HEAD")
 echo "Remote HEAD: $REMOTE_SHA"
 echo "Local  HEAD: $LOCAL_SHA"
 
-if git merge-base --is-ancestor "$LOCAL_SHA" "$REMOTE_SHA"; then
+# The server may add a merge commit that does not exist locally, so compare on the server.
+if ssh_cmd "git -C $SERVER_APP_DIR merge-base --is-ancestor $LOCAL_SHA $REMOTE_SHA"; then
   echo "OK: Live server includes pushed commit."
 else
   echo "ERROR: SHA mismatch — deployment may be incomplete." >&2
