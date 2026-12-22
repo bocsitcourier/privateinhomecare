@@ -201,7 +201,7 @@ export const articlesBatch6: ArticleSeed[] = [
 </ul>
 
 <h2>Getting Professional Support</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for heart failure care support. Our caregivers can help with:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for heart failure care support. Our caregivers can help with:</p>
 <ul>
   <li>Daily weight and symptom monitoring</li>
   <li>Medication reminders and tracking</li>
@@ -210,7 +210,7 @@ export const articlesBatch6: ArticleSeed[] = [
   <li>Transportation to cardiac appointments</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Can heart failure be cured?",
@@ -436,7 +436,7 @@ export const articlesBatch6: ArticleSeed[] = [
 </ul>
 
 <h2>Getting Winter Support</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for winter support:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for winter support:</p>
 <ul>
   <li>Transportation when roads are icy</li>
   <li>Help with errands so seniors don't need to go out</li>
@@ -444,7 +444,7 @@ export const articlesBatch6: ArticleSeed[] = [
   <li>Companionship during homebound winter days</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "What temperature should a senior's home be kept at in winter?",
@@ -657,7 +657,7 @@ export const articlesBatch6: ArticleSeed[] = [
 <p>Some policies allow payment to family caregivers with restrictions—often not spouses, sometimes requires certification. Check your specific policy.</p>
 
 <h2>Getting Help with LTC Insurance</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a>—we work with families using long-term care insurance and can:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a>—we work with families using long-term care insurance and can:</p>
 <ul>
   <li>Provide documentation needed for claims</li>
   <li>Help understand policy requirements</li>
@@ -665,7 +665,7 @@ export const articlesBatch6: ArticleSeed[] = [
   <li>Provide the licensed, qualified care policies require</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "How do I know if I qualify for long-term care insurance benefits?",
@@ -905,7 +905,7 @@ export const articlesBatch6: ArticleSeed[] = [
 </ul>
 
 <h2>Getting Professional Support</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for companionship and support. Our caregivers provide:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for companionship and support. Our caregivers provide:</p>
 <ul>
   <li>Regular companionship to combat isolation</li>
   <li>Encouragement to participate in activities</li>
@@ -913,7 +913,7 @@ export const articlesBatch6: ArticleSeed[] = [
   <li>Monitoring and reporting concerns to family</li>
 </ul>
 
-<p>Companionship is not treatment for depression, but reducing isolation is an important part of recovery. Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Companionship is not treatment for depression, but reducing isolation is an important part of recovery. Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Is depression a normal part of aging?",
@@ -1109,7 +1109,7 @@ export const articlesBatch6: ArticleSeed[] = [
 </ul>
 
 <h2>Getting Professional Support</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for caregivers trained in communicating with hearing-impaired seniors. Our team provides:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for caregivers trained in communicating with hearing-impaired seniors. Our team provides:</p>
 <ul>
   <li>Patient, clear communication</li>
   <li>Assistance with hearing aid care</li>
@@ -1117,7 +1117,7 @@ export const articlesBatch6: ArticleSeed[] = [
   <li>Companionship that reduces isolation</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Does Medicare cover hearing aids?",

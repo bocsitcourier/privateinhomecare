@@ -1,3 +1,4 @@
+import { BUSINESS_ADDRESS } from "@shared/seo";
 import { useEffect } from "react";
 import { useRoute } from "wouter";
 import { Helmet } from "react-helmet";
@@ -102,11 +103,7 @@ export default function ServiceDetailPage() {
     "provider": {
       "@type": "Organization",
       "name": "Private InHome Caregiver",
-      "address": {
-        "@type": "PostalAddress",
-        "addressRegion": "Massachusetts",
-        "addressCountry": "US"
-      }
+      "address": BUSINESS_ADDRESS
     },
     "areaServed": {
       "@type": "State",

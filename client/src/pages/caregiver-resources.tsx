@@ -130,6 +130,7 @@ export default function CaregiverResourcesPage() {
     queryKey: ['/api/articles'],
   });
 
+  const publishedSlugs = new Set(articles.filter(a => a.status === "published").map(a => a.slug));
   const featuredArticles = articles.filter(a => a.status === "published").slice(0, 4);
 
   return (
@@ -237,7 +238,7 @@ export default function CaregiverResourcesPage() {
                     </CardHeader>
                     <CardContent>
                       <ul className="space-y-2">
-                        {category.articles.slice(0, 3).map((article, index) => (
+                        {category.articles.filter((a) => publishedSlugs.has(a.slug)).slice(0, 3).map((article, index) => (
                           <li key={index}>
                             <Link href={`/articles/${article.slug}`}>
                               <span className="text-sm text-muted-foreground hover:text-primary cursor-pointer flex items-start gap-2">

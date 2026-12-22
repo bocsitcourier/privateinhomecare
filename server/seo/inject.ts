@@ -1,11 +1,26 @@
 import type { Request, Response } from "express";
+import { brandTitle, clampDescription } from "@shared/seo";
 import { renderSeoPage, type SeoPage } from "./pages";
-import { BASE_URL, SITE_NAME, absoluteUrl, esc } from "./html";
+import { SITE_NAME, absoluteUrl, esc } from "./html";
 
 // data-react-helmet lets the browser app replace these tags instead of duplicating them.
 const H = 'data-react-helmet="true"';
 
-function applyPage(template: string, page: SeoPage): string {
+const HUBS: [string, string][] = [
+  ["/", "Home"], ["/services", "Services"], ["/consultation", "Request Care"], ["/locations", "Locations"],
+  ["/facilities", "Facilities"], ["/find-hospital", "Hospitals"], ["/caregivers", "Caregivers"], ["/careers", "Careers"],
+  ["/apply", "Apply"], ["/articles", "Articles"], ["/videos", "Videos"], ["/podcasts", "Podcasts"],
+  ["/resources", "Resources"], ["/aging-resources", "Aging Resources"], ["/caregiver-resources", "Caregiver Resources"],
+  ["/home-care/massachusetts", "Home Care"], ["/assisted-living/massachusetts", "Assisted Living"],
+  ["/nursing-homes/massachusetts", "Nursing Homes"], ["/memory-care/massachusetts", "Memory Care"],
+  ["/independent-living/massachusetts", "Independent Living"], ["/hospice-palliative-care/massachusetts", "Hospice"],
+  ["/concierge-services/massachusetts", "Concierge Services"], ["/non-medical-transportation/massachusetts", "Transportation"],
+  ["/refer-a-friend", "Refer a Friend"], ["/privacy-policy", "Privacy"], ["/terms-and-conditions", "Terms"],
+  ["/non-solicitation-policy", "Non-Solicitation Policy"],
+];
+
+function applyPage(template: string, raw: SeoPage): string {
+  const page = { ...raw, title: brandTitle(raw.title), description: clampDescription(raw.description) };
   const robots = page.noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
   const url = absoluteUrl(page.canonicalPath === "/" ? "" : page.canonicalPath);
   const image = absoluteUrl(page.image || "/og-default.jpg");
@@ -34,10 +49,8 @@ function applyPage(template: string, page: SeoPage): string {
     ),
   ].join("\n    ");
 
-  const nav =
-    `<nav><a href="/">Home</a> <a href="/services">Services</a> <a href="/articles">Articles</a> ` +
-    `<a href="/facilities">Facilities</a> <a href="/locations">Locations</a> <a href="/podcasts">Podcasts</a> ` +
-    `<a href="/consultation">Request Care</a></nav>`;
+  // Plain links to every hub, so no section is reachable only through JavaScript.
+  const nav = `<nav>${HUBS.map(([href, label]) => `<a href="${href}">${label}</a>`).join(" ")}</nav>`;
 
   return template
     .replace(/<title>[\s\S]*?<\/title>\s*/i, "")
@@ -71,10 +84,6 @@ export async function sendPage(req: Request, res: Response, template: string): P
       if (page) {
         status = page.status ?? 200;
         html = applyPage(html, page);
-      } else {
-        html = html.replace(/(<link\s+rel="canonical"\s+href=")[^"]*("\s*\/?>)/i, (_m, a, b) =>
-          `${a}${esc(BASE_URL + path)}${b.replace(/\/?>$/, ` ${H} />`)}`,
-        );
       }
     } catch (error) {
       // 503 tells crawlers to retry; browsers still load the app.

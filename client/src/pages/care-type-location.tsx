@@ -1,3 +1,6 @@
+import NearbyFacilities from "@/components/NearbyFacilities";
+import { BUSINESS_ADDRESS } from "@shared/seo";
+import { CARE_FACILITY_TYPE, brandTitle, clampDescription } from "@shared/seo";
 import { useRoute, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Helmet } from "react-helmet";
@@ -37,6 +40,12 @@ interface CareTypePageData {
 }
 
 const SERVICES_BY_CARE_TYPE: Record<string, { title: string; description: string; icon: any }[]> = {
+  "overnight-care": [
+    { title: "Awake Supervision", description: "A caregiver stays alert through the night", icon: Shield },
+    { title: "Toileting Help", description: "Assistance with nighttime toileting and incontinence care", icon: Users },
+    { title: "Fall Prevention", description: "Support when getting up during the night", icon: Heart },
+    { title: "Medication Reminders", description: "Timely reminders for nighttime medications", icon: Clock },
+  ],
   "personal-care": [
     { title: "Bathing & Grooming", description: "Assistance with daily hygiene, bathing, and personal grooming", icon: Heart },
     { title: "Dressing Assistance", description: "Help with selecting and putting on clothing", icon: Users },
@@ -130,13 +139,7 @@ export default function CareTypeLocationPage() {
       logo: `${baseUrl}/logo.png`,
       description: `Professional ${careTypeDisplay?.toLowerCase()} services in ${cityName}, Massachusetts. Trusted caregivers providing personalized in-home care.`,
       telephone: "+1-617-686-0595",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: cityName,
-        addressRegion: "MA",
-        postalCode: zipCodes[0] || "",
-        addressCountry: "US"
-      },
+      address: BUSINESS_ADDRESS,
       areaServed: {
         "@type": "City",
         name: cityName,
@@ -215,8 +218,8 @@ export default function CareTypeLocationPage() {
   }
 
   const page = data?.page;
-  const metaTitle = page?.metaTitle || `${careTypeDisplay} in ${cityName}, MA | Private InHome CareGiver`;
-  const metaDescription = page?.metaDescription || `Find trusted ${careTypeDisplay?.toLowerCase()} services in ${cityName}, Massachusetts. Professional caregivers providing personalized in-home care for seniors.`;
+  const metaTitle = brandTitle(page?.metaTitle || `${careTypeDisplay} in ${cityName}, MA`);
+  const metaDescription = clampDescription(page?.metaDescription || `Find trusted ${careTypeDisplay?.toLowerCase()} services in ${cityName}, Massachusetts. Professional caregivers providing personalized in-home care for seniors.`);
 
   return (
     <>
@@ -225,6 +228,7 @@ export default function CareTypeLocationPage() {
         <meta name="description" content={metaDescription} />
         <link rel="canonical" href={`${window.location.origin}/${careTypeSlug}/massachusetts/${citySlug}-ma`} />
         
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="geo.region" content="US-MA" />
         <meta name="geo.placename" content={cityName} />
         
@@ -413,6 +417,8 @@ export default function CareTypeLocationPage() {
           </div>
         </section>
       )}
+
+      <NearbyFacilities city={cityName} facilityType={CARE_FACILITY_TYPE[careTypeSlug || ""]} />
 
       {/* Reviews Section */}
       {reviews.length > 0 && (

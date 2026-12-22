@@ -235,9 +235,9 @@ export const articlesBatch3: ArticleSeed[] = [
 
 <h2>Take Action Now</h2>
 
-<p>Don't wait for a crisis. If your parents don't have POA documents in place, start the conversation today. If you need help arranging care for a parent once you have proper authority, <a href="/contact">contact PrivateInHomeCareGiver</a>. We work with families navigating all aspects of elder care.</p>
+<p>Don't wait for a crisis. If your parents don't have POA documents in place, start the conversation today. If you need help arranging care for a parent once you have proper authority, <a href="/consultation">contact PrivateInHomeCareGiver</a>. We work with families navigating all aspects of elder care.</p>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "What's the difference between Power of Attorney and Healthcare Proxy?",
@@ -497,9 +497,9 @@ export const articlesBatch3: ArticleSeed[] = [
 
 <p>Completing a Healthcare Proxy takes minutes but provides invaluable protection. Have the conversation with your loved ones and complete your form today.</p>
 
-<p>If you need help arranging care for a family member, <a href="/contact">contact PrivateInHomeCareGiver</a>. We work with families navigating healthcare decisions every day.</p>
+<p>If you need help arranging care for a family member, <a href="/consultation">contact PrivateInHomeCareGiver</a>. We work with families navigating healthcare decisions every day.</p>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "At what age should I complete a Healthcare Proxy?",
@@ -783,9 +783,9 @@ export const articlesBatch3: ArticleSeed[] = [
 
 <h2>Getting Help with Medication Management</h2>
 
-<p>If medication management is challenging, <a href="/contact">contact PrivateInHomeCareGiver</a>. Our caregivers can provide medication reminders and support as part of comprehensive home care.</p>
+<p>If medication management is challenging, <a href="/consultation">contact PrivateInHomeCareGiver</a>. Our caregivers can provide medication reminders and support as part of comprehensive home care.</p>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Can a home care aide give medications to my parent?",
@@ -1015,7 +1015,7 @@ export const articlesBatch3: ArticleSeed[] = [
 
 <h2>Getting Professional Support</h2>
 
-<p>If sundowning is overwhelming, <a href="/contact">contact PrivateInHomeCareGiver</a>. Our dementia-trained caregivers can provide:</p>
+<p>If sundowning is overwhelming, <a href="/consultation">contact PrivateInHomeCareGiver</a>. Our dementia-trained caregivers can provide:</p>
 
 <ul>
   <li>Evening coverage during difficult hours</li>
@@ -1024,7 +1024,7 @@ export const articlesBatch3: ArticleSeed[] = [
   <li>Consistent presence that reduces anxiety</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "What time does sundowning usually start?",
@@ -1266,7 +1266,7 @@ export const articlesBatch3: ArticleSeed[] = [
 
 <h2>Getting Post-Hospital Care Support</h2>
 
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> to arrange post-hospital care. We can:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> to arrange post-hospital care. We can:</p>
 
 <ul>
   <li>Begin care the day of discharge</li>
@@ -1277,7 +1277,7 @@ export const articlesBatch3: ArticleSeed[] = [
   <li>Adjust care as recovery progresses</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>—ideally before discharge so care is ready when you arrive home.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>—ideally before discharge so care is ready when you arrive home.</p>`,
     faqs: [
       {
         question: "How soon after hospital discharge can home care start?",

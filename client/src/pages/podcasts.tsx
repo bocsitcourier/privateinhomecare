@@ -30,7 +30,7 @@ function formatDuration(seconds: number | null): string {
 export default function PodcastsPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("");
   
-  const { data: podcasts = [], isLoading } = useQuery<Podcast[]>({
+  const { data: podcasts = [], isLoading, isError } = useQuery<Podcast[]>({
     queryKey: ['/api/podcasts', selectedCategory].filter(Boolean),
   });
 
@@ -143,6 +143,8 @@ export default function PodcastsPage() {
                     </Card>
                   ))}
                 </div>
+              ) : isError ? (
+                <p className="text-center text-muted-foreground py-16">Podcasts could not be loaded. Please reload the page.</p>
               ) : filteredPodcasts.length === 0 ? (
                 <div className="text-center py-16">
                   <Mic className="w-16 h-16 text-muted-foreground mx-auto mb-4" />

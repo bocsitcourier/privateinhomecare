@@ -1,3 +1,4 @@
+import { brandTitle } from "@shared/seo";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useParams, Link } from "wouter";
@@ -514,7 +515,7 @@ export default function FacilityDetailPage() {
     );
   }
 
-  const pageTitle = facility.metaTitle || `${facility.name} | ${typeInfo?.title || "Senior Care"} in ${facility.city}, MA`;
+  const pageTitle = brandTitle(facility.metaTitle || `${facility.name} | ${typeInfo?.title || "Senior Care"} in ${facility.city}, MA`);
   const pageDescription = facility.metaDescription || generateFacilityMetaDescription({
     name: facility.name,
     facilityType: facility.facilityType,

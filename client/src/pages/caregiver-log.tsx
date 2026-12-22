@@ -829,7 +829,7 @@ export default function CaregiverLogPage() {
                         <div className="space-y-1 leading-none">
                           <FormLabel className="font-normal cursor-pointer">
                             I agree to the{" "}
-                            <Link href="/terms-of-service" className="text-primary hover:underline" data-testid="link-terms">
+                            <Link href="/terms-and-conditions" className="text-primary hover:underline" data-testid="link-terms">
                               Terms of Service
                             </Link>{" "}
                             *

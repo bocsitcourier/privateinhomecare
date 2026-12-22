@@ -468,7 +468,7 @@ export default function ApplyPage() {
                   />
                   <Label htmlFor="agreedToTerms" className="font-normal cursor-pointer leading-tight">
                     I agree to the{" "}
-                    <Link href="/terms-of-service" className="text-primary hover:underline" data-testid="link-terms">
+                    <Link href="/terms-and-conditions" className="text-primary hover:underline" data-testid="link-terms">
                       Terms of Service
                     </Link>{" "}
                     *

@@ -54,7 +54,7 @@ export default function Footer() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 mt-8 border-t pt-6 text-center text-sm text-muted-foreground">
-        <p>© 2026 Private InHome CareGiver. Serving communities across Massachusetts.</p>
+        <p>© {new Date().getFullYear()} Private InHome CareGiver. Serving communities across Massachusetts.</p>
       </div>
     </footer>
   );

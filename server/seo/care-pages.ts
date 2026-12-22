@@ -1,6 +1,7 @@
 import { careTypeDisplayNames, type CareType } from "@shared/schema";
 import { SERVICE_CONTENT } from "../../client/src/constants/serviceContent";
 import { activeLocations } from "./data";
+import { nearbyFacilities } from "./facility";
 import { SITE_NAME, absoluteUrl, esc, link, list } from "./html";
 import type { SeoPage } from "./pages";
 
@@ -14,6 +15,7 @@ export async function careCityPage(careType: CareType, citySegment: string, path
 
   const label = careTypeDisplayNames[careType];
   const content = SERVICE_CONTENT[careType];
+  const nearby = await nearbyFacilities(location.name, careType);
   const county = location.county ? `, ${location.county} County` : "";
   return {
     title: `${label} in ${location.name}, MA | ${SITE_NAME}`,
@@ -26,6 +28,7 @@ export async function careCityPage(careType: CareType, citySegment: string, path
       (content
         ? `<p>${esc(content.heroDescription)}</p><p>${esc(content.overview)}</p><h2>Services included</h2>${list(content.servicesIncluded.map(esc))}`
         : "") +
+      nearby +
       `<p>${link(`/locations/${location.slug}`, `All care in ${location.name}`)} ${link("/consultation", "Request a consultation")}</p>`,
   };
 }

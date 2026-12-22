@@ -1,3 +1,4 @@
+import { BUSINESS_ADDRESS } from "@shared/seo";
 import { useEffect, useMemo } from "react";
 import { useRoute } from "wouter";
 import { Helmet } from "react-helmet";
@@ -54,7 +55,7 @@ const CONCIERGE_SERVICES = [
 export default function ConciergeCityPage() {
   const [, params] = useRoute("/concierge-services/massachusetts/:citySlug");
   const citySlug = params?.citySlug || "";
-  const cityData = CITY_DATA[citySlug];
+  const cityData = CITY_DATA[citySlug] ?? CITY_DATA[`${citySlug}-ma`];
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -111,7 +112,7 @@ export default function ConciergeCityPage() {
     "provider": {
       "@type": "Organization",
       "name": "Private InHome Caregiver",
-      "address": { "@type": "PostalAddress", "addressLocality": cityName, "addressRegion": "MA", "addressCountry": "US" }
+      "address": BUSINESS_ADDRESS
     },
     "areaServed": { "@type": "City", "name": cityName, "containedInPlace": { "@type": "State", "name": "Massachusetts" } }
   };
@@ -132,12 +133,7 @@ export default function ConciergeCityPage() {
     "name": `Private InHome CareGiver - Concierge Services ${cityName}`,
     "description": `Private pay senior concierge services in ${cityName}, ${county} County, Massachusetts`,
     "image": "https://privateinhomecaregiver.com/images/concierge-services-og.jpg",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": cityName,
-      "addressRegion": "MA",
-      "addressCountry": "US"
-    },
+    "address": BUSINESS_ADDRESS,
     "areaServed": {
       "@type": "City",
       "name": cityName,
@@ -245,9 +241,9 @@ export default function ConciergeCityPage() {
                   </Link>
                 </Button>
                 <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-md border-white/30 text-white hover:bg-white/20 gap-2" asChild>
-                  <a href="tel:+16175550123">
+                  <a href="tel:+16176860595">
                     <Phone className="w-5 h-5" />
-                    (617) 555-0123
+                    (617) 686-0595
                   </a>
                 </Button>
               </div>

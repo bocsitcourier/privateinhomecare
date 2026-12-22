@@ -263,7 +263,7 @@ export default function FacilityDirectoryPage() {
     ? `/api/facilities?type=${selectedType}` 
     : "/api/facilities";
   
-  const { data: facilities = [], isLoading } = useQuery<Facility[]>({
+  const { data: facilities = [], isLoading, isError } = useQuery<Facility[]>({
     queryKey: [apiUrl],
   });
 
@@ -571,6 +571,8 @@ export default function FacilityDirectoryPage() {
               <p className="text-muted-foreground">
                 {isLoading 
                   ? "Loading facilities..."
+                  : isError
+                  ? "Facilities could not be loaded. Please reload the page."
                   : `${filteredFacilities.length} facilities found`}
               </p>
             </div>

@@ -1,3 +1,4 @@
+import { brandTitle, clampDescription } from "@shared/seo";
 import { Helmet } from "react-helmet";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
@@ -44,10 +45,10 @@ const COMPANY_INFO = {
   phone: "+1-617-686-0595",
   email: "info@privateinhomecaregiver.com",
   address: {
-    streetAddress: "Massachusetts",
-    addressLocality: "Boston",
+    streetAddress: "3 Cabot Place, Ste. 10A",
+    addressLocality: "Stoughton",
     addressRegion: "MA",
-    postalCode: "02101",
+    postalCode: "02072",
     addressCountry: "US"
   },
   url: "https://privateinhomecaregiver.com",
@@ -80,8 +81,8 @@ export default function PageSEO({
 }: PageSEOProps) {
   const pageMeta = usePageMeta(pageSlug);
 
-  const title = pageMeta?.title || fallbackTitle || "Private InHome CareGiver";
-  const description = pageMeta?.description || fallbackDescription || "";
+  const title = brandTitle(pageMeta?.title || fallbackTitle || "Private InHome CareGiver");
+  const description = clampDescription(pageMeta?.description || fallbackDescription || "");
   const ogTitle = pageMeta?.ogTitle || title;
   const ogDescription = pageMeta?.ogDescription || description;
   const ogImageUrl = pageMeta?.ogImageUrl || `${COMPANY_INFO.url}/og-default.jpg`;
@@ -125,8 +126,8 @@ export default function PageSEO({
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 42.4072,
-      longitude: -71.3824
+      latitude: 42.125,
+      longitude: -71.1023
     },
     areaServed: {
       "@type": "State",

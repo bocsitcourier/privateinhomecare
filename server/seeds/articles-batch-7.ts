@@ -197,7 +197,7 @@ export const articlesBatch7: ArticleSeed[] = [
 </ul>
 
 <h2>Getting Support</h2>
-<p>For families needing additional care hours alongside hospice, <a href="/contact">contact PrivateInHomeCareGiver</a>. We can provide:</p>
+<p>For families needing additional care hours alongside hospice, <a href="/consultation">contact PrivateInHomeCareGiver</a>. We can provide:</p>
 <ul>
   <li>Personal care assistance beyond hospice aide hours</li>
   <li>Overnight care for safety</li>
@@ -205,7 +205,7 @@ export const articlesBatch7: ArticleSeed[] = [
   <li>Companionship and emotional support</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Does choosing hospice mean giving up?",
@@ -416,7 +416,7 @@ export const articlesBatch7: ArticleSeed[] = [
 </ul>
 
 <h2>Getting Professional Support</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for CKD care support:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for CKD care support:</p>
 <ul>
   <li>Kidney-friendly meal preparation</li>
   <li>Medication reminders and management</li>
@@ -425,7 +425,7 @@ export const articlesBatch7: ArticleSeed[] = [
   <li>Fluid and dietary tracking</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Can kidney disease be reversed?",
@@ -621,7 +621,7 @@ export const articlesBatch7: ArticleSeed[] = [
 <p>Read our guide on <a href="/articles/preventing-caregiver-burnout-self-care">preventing caregiver burnout</a>.</p>
 
 <h2>Getting Additional Support</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for supplemental care during cancer treatment:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for supplemental care during cancer treatment:</p>
 <ul>
   <li>Companionship during treatment days</li>
   <li>Personal care assistance</li>
@@ -630,7 +630,7 @@ export const articlesBatch7: ArticleSeed[] = [
   <li>Transportation to appointments</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "How can I help when I don't know what to say?",
@@ -823,7 +823,7 @@ export const articlesBatch7: ArticleSeed[] = [
 </ul>
 
 <h2>Getting Care Support</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for caregivers trained in assisting seniors with vision loss:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for caregivers trained in assisting seniors with vision loss:</p>
 <ul>
   <li>Assistance with reading mail and documents</li>
   <li>Medication management support</li>
@@ -832,7 +832,7 @@ export const articlesBatch7: ArticleSeed[] = [
   <li>Companionship and emotional support</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Can anything be done about age-related macular degeneration?",
@@ -1038,7 +1038,7 @@ export const articlesBatch7: ArticleSeed[] = [
 </ul>
 
 <h2>Getting Professional Support</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for personal care assistance:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for personal care assistance:</p>
 <ul>
   <li>Toileting assistance and incontinence care</li>
   <li>Skin care and monitoring</li>
@@ -1046,7 +1046,7 @@ export const articlesBatch7: ArticleSeed[] = [
   <li>Companionship and emotional support</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Is incontinence normal with aging?",

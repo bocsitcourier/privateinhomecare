@@ -1,5 +1,7 @@
 import type { Express } from "express";
 import { isFacilityIndexable } from "@shared/facility-seo";
+import { careTypeDisplayNames } from "@shared/schema";
+import { SERVICE_CITIES } from "@shared/seo";
 import {
   activeCaregivers, activeLocations, publishedArticles, publishedFacilities, publishedPodcasts, publishedVideos,
 } from "./data";
@@ -11,13 +13,8 @@ const STATIC_PATHS = [
   "/locations", "/videos", "/podcasts", "/facilities",
   ...["nursing-home", "assisted-living", "memory-care", "independent-living", "continuing-care", "hospice", "hospital"]
     .map((t) => `/facilities/${t}`),
-  ...["home-care", "assisted-living", "nursing-homes", "memory-care", "hospice-palliative-care", "independent-living"]
-    .map((t) => `/${t}/massachusetts`),
-];
-
-const SERVICE_CITIES = [
-  "boston", "worcester", "springfield", "cambridge", "lowell", "brockton", "new-bedford", "quincy", "lynn", "fall-river",
-  "newton", "somerville", "lawrence", "framingham", "haverhill", "waltham", "malden", "brookline", "plymouth", "medford",
+  "/refer-a-friend", "/non-solicitation-policy",
+  ...Object.keys(careTypeDisplayNames).map((t) => `/${t}/massachusetts`),
 ];
 
 export function registerSitemap(app: Express) {
@@ -33,7 +30,11 @@ export function registerSitemap(app: Express) {
         }</url>`;
 
       const entries = [
-        ...STATIC_PATHS.map((p) => url(p)),
+        ...STATIC_PATHS
+          .filter((p) => (p !== "/caregivers" || caregivers.length) && (p !== "/podcasts" || podcasts.length))
+          .map((p) => url(p)),
+        ...locations.flatMap((l) =>
+          SERVICE_CITIES.includes(l.slug) ? Object.keys(careTypeDisplayNames).map((t) => url(`/${t}/massachusetts/${l.slug}-ma`)) : []),
         ...["non-medical-transportation", "concierge-services"].flatMap((s) => [
           url(`/${s}/massachusetts`),
           ...SERVICE_CITIES.map((c) => url(`/${s}/massachusetts/${c}`)),

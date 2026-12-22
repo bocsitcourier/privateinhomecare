@@ -294,7 +294,7 @@ export const articlesBatch2: ArticleSeed[] = [
   <li>You want to preserve your relationship as family, not just caregiver</li>
 </ul>
 
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for a free consultation about Alzheimer's and dementia care services. Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule online</a>.</p>`,
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for a free consultation about Alzheimer's and dementia care services. Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule online</a>.</p>`,
     faqs: [
       {
         question: "What's the difference between Alzheimer's and dementia?",
@@ -602,7 +602,7 @@ export const articlesBatch2: ArticleSeed[] = [
 
 <h2>Need Additional Support?</h2>
 
-<p>If you need more care than the PCA Program provides, or want professional agency backup, <a href="/contact">contact PrivateInHomeCareGiver</a>. We can:</p>
+<p>If you need more care than the PCA Program provides, or want professional agency backup, <a href="/consultation">contact PrivateInHomeCareGiver</a>. We can:</p>
 
 <ul>
   <li>Supplement PCA hours with additional care</li>
@@ -610,7 +610,7 @@ export const articlesBatch2: ArticleSeed[] = [
   <li>Offer specialized care (dementia, post-hospital) not covered by PCA</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Can I hire my spouse as a PCA?",
@@ -872,7 +872,7 @@ export const articlesBatch2: ArticleSeed[] = [
 
 <h2>Schedule Your Respite Care</h2>
 
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> to arrange in-home respite care. We offer:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> to arrange in-home respite care. We offer:</p>
 
 <ul>
   <li>Flexible scheduling from a few hours to extended stays</li>
@@ -881,7 +881,7 @@ export const articlesBatch2: ArticleSeed[] = [
   <li>Same caregiver consistency when possible</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule online</a> today. You deserve a break.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule online</a> today. You deserve a break.</p>`,
     faqs: [
       {
         question: "How often should I use respite care?",
@@ -1211,7 +1211,7 @@ export const articlesBatch2: ArticleSeed[] = [
 
 <h2>Get Started with Live-In Care</h2>
 
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> to explore live-in care options for your family. We provide:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> to explore live-in care options for your family. We provide:</p>
 
 <ul>
   <li>Carefully screened, trained live-in caregivers</li>
@@ -1221,7 +1221,7 @@ export const articlesBatch2: ArticleSeed[] = [
   <li>24/7 agency support</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a> to discuss your needs.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a> to discuss your needs.</p>`,
     faqs: [
       {
         question: "How is live-in care different from 24-hour care?",
@@ -1498,7 +1498,7 @@ export const articlesBatch2: ArticleSeed[] = [
 
 <h2>Getting Help with Home Care</h2>
 
-<p>If you're a veteran or surviving spouse exploring home care options, <a href="/contact">contact PrivateInHomeCareGiver</a>. We can:</p>
+<p>If you're a veteran or surviving spouse exploring home care options, <a href="/consultation">contact PrivateInHomeCareGiver</a>. We can:</p>
 
 <ul>
   <li>Help you understand how VA benefits can cover our services</li>
@@ -1507,7 +1507,7 @@ export const articlesBatch2: ArticleSeed[] = [
   <li>Coordinate care that works with your VA benefits</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>. Thank you for your service.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>. Thank you for your service.</p>`,
     faqs: [
       {
         question: "What is the Aid and Attendance benefit?",

@@ -352,7 +352,7 @@ export const comprehensiveArticles: ArticleSeed[] = [
 
 <h2>Getting Started with In-Home Care</h2>
 
-<p>If you're considering in-home care for yourself or a loved one, we're here to help. <a href="/contact">Contact PrivateInHomeCareGiver</a> for a free, no-obligation consultation. Our care coordinators will:</p>
+<p>If you're considering in-home care for yourself or a loved one, we're here to help. <a href="/consultation">Contact PrivateInHomeCareGiver</a> for a free, no-obligation consultation. Our care coordinators will:</p>
 
 <ul>
   <li>Conduct a comprehensive in-home assessment</li>
@@ -362,7 +362,7 @@ export const comprehensiveArticles: ArticleSeed[] = [
   <li>Provide ongoing support and care management</li>
 </ul>
 
-<p>Call us today at <strong>(617) 555-CARE</strong> or <a href="/contact">request a consultation online</a>.</p>`,
+<p>Call us today at <strong>(617) 686-0595</strong> or <a href="/consultation">request a consultation online</a>.</p>`,
     faqs: [
       {
         question: "What is the difference between home care and home health care in Massachusetts?",
@@ -670,11 +670,11 @@ export const comprehensiveArticles: ArticleSeed[] = [
 
 <h2>Getting Started</h2>
 
-<p>If you're unsure which type of care is right for your situation, we can help. <a href="/contact">Contact PrivateInHomeCareGiver</a> for a free consultation. We'll assess your loved one's needs and help you understand your options.</p>
+<p>If you're unsure which type of care is right for your situation, we can help. <a href="/consultation">Contact PrivateInHomeCareGiver</a> for a free consultation. We'll assess your loved one's needs and help you understand your options.</p>
 
 <p>If medical care is needed, we can also coordinate with home health agencies to ensure comprehensive support. Our goal is ensuring your loved one receives exactly the right level of care.</p>
 
-<p>Call us at <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation online</a>.</p>`,
+<p>Call us at <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation online</a>.</p>`,
     faqs: [
       {
         question: "Does Medicare pay for home care or home health care?",
@@ -969,7 +969,7 @@ export const comprehensiveArticles: ArticleSeed[] = [
 
 <h2>Getting Help for Your Family</h2>
 
-<p>You don't have to navigate dementia care alone. <a href="/contact">Contact PrivateInHomeCareGiver</a> for a free consultation. We provide:</p>
+<p>You don't have to navigate dementia care alone. <a href="/consultation">Contact PrivateInHomeCareGiver</a> for a free consultation. We provide:</p>
 
 <ul>
   <li>Caregivers specially trained in dementia care</li>
@@ -978,7 +978,7 @@ export const comprehensiveArticles: ArticleSeed[] = [
   <li>Care coordination and family support</li>
 </ul>
 
-<p>Call us at <strong>(617) 555-CARE</strong> or <a href="/contact">request a consultation online</a>.</p>`,
+<p>Call us at <strong>(617) 686-0595</strong> or <a href="/consultation">request a consultation online</a>.</p>`,
     faqs: [
       {
         question: "How long does each stage of dementia last?",
@@ -1166,7 +1166,7 @@ const additionalComprehensiveArticles: ArticleSeed[] = [
 
 <h2>Getting Professional Support</h2>
 
-<p>If you're struggling with caregiver burnout, professional in-home care can make a significant difference. <a href="/contact">Contact PrivateInHomeCareGiver</a> to learn about:</p>
+<p>If you're struggling with caregiver burnout, professional in-home care can make a significant difference. <a href="/consultation">Contact PrivateInHomeCareGiver</a> to learn about:</p>
 
 <ul>
   <li>Regular respite care to give you scheduled breaks</li>
@@ -1174,7 +1174,7 @@ const additionalComprehensiveArticles: ArticleSeed[] = [
   <li>Full-time care when you need more support</li>
 </ul>
 
-<p>Call us at <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call us at <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Is it normal to feel resentful as a caregiver?",
@@ -1355,7 +1355,7 @@ const additionalComprehensiveArticles: ArticleSeed[] = [
 
 <h2>Getting Help with Home Safety</h2>
 
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for a free in-home safety assessment. Our care coordinators will:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for a free in-home safety assessment. Our care coordinators will:</p>
 
 <ul>
   <li>Evaluate your home for fall hazards</li>
@@ -1364,7 +1364,7 @@ const additionalComprehensiveArticles: ArticleSeed[] = [
   <li>Discuss how in-home care can enhance safety</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule your assessment</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule your assessment</a>.</p>`,
     faqs: [
       {
         question: "What are the most common causes of falls in seniors?",
@@ -1624,7 +1624,7 @@ const additionalComprehensiveArticles: ArticleSeed[] = [
 
 <h2>Getting Started</h2>
 
-<p>Navigating payment options can be overwhelming. <a href="/contact">Contact PrivateInHomeCareGiver</a> for a free consultation. We can:</p>
+<p>Navigating payment options can be overwhelming. <a href="/consultation">Contact PrivateInHomeCareGiver</a> for a free consultation. We can:</p>
 
 <ul>
   <li>Help you understand your options</li>
@@ -1633,7 +1633,7 @@ const additionalComprehensiveArticles: ArticleSeed[] = [
   <li>Create a care plan that fits your budget</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Does Medicare pay for in-home caregivers?",
@@ -1908,7 +1908,7 @@ const additionalComprehensiveArticles: ArticleSeed[] = [
   <li>Making mealtimes social and enjoyable</li>
 </ul>
 
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> to learn how our caregivers can support your loved one's nutritional needs. Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> to learn how our caregivers can support your loved one's nutritional needs. Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "How many calories do seniors need?",

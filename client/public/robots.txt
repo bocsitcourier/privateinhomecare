@@ -25,7 +25,20 @@ User-agent: YouBot
 User-agent: cohere-ai
 Allow: /
 Disallow: /admin
-Disallow: /api/admin/
+Disallow: /api/
+# Read-only data the pages need in order to render
+Allow: /api/articles
+Allow: /api/facilities
+Allow: /api/facility-count
+Allow: /api/podcasts
+Allow: /api/videos
+Allow: /api/caregivers
+Allow: /api/care-pages
+Allow: /api/directory
+Allow: /api/jobs
+Allow: /api/pages
+Allow: /api/quizzes
+Allow: /api/proxy/
 Disallow: /login
 Disallow: /forgot-password
 Disallow: /reset-password

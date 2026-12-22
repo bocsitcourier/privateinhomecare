@@ -309,7 +309,7 @@ export default function NonSolicitationPolicy() {
         </Card>
 
         <div className="flex justify-center">
-          <Link href="/contact" data-testid="link-contact">
+          <Link href="/consultation" data-testid="link-contact">
             <div className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover-elevate">
               Contact Us About Placement Options
             </div>

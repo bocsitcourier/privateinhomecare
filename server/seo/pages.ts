@@ -1,6 +1,11 @@
 import DOMPurify from "isomorphic-dompurify";
+import { careTypeDisplayNames } from "@shared/schema";
 import { storage } from "../storage";
 import { isFacilityIndexable } from "@shared/facility-seo";
+import { BUSINESS_ADDRESS, BUSINESS_PHONE, SERVICE_CITIES } from "@shared/seo";
+import { FACILITY_TYPES, facilityPage, nearbyFacilities } from "./facility";
+import { caregiverPage, quizPage, videoIndex, videoPage } from "./media";
+import { staticPage } from "./static";
 import { SERVICE_CONTENT } from "../../client/src/constants/serviceContent";
 import { activeLocations, publishedArticles, publishedFacilities, publishedPodcasts } from "./data";
 import { careCityPage, isCareType } from "./care-pages";
@@ -19,21 +24,15 @@ export interface SeoPage {
   body: string;
 }
 
-const FACILITY_TYPES: Record<string, string> = {
-  "nursing-home": "Nursing Homes",
-  "assisted-living": "Assisted Living",
-  "memory-care": "Memory Care",
-  "independent-living": "Independent Living",
-  "continuing-care": "Continuing Care",
-  hospice: "Hospice Care",
-  hospital: "Hospitals",
-};
-
 const organization = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: SITE_NAME,
   url: BASE_URL,
+  logo: `${BASE_URL}/logo.png`,
+  telephone: BUSINESS_PHONE,
+  email: "info@privateinhomecaregiver.com",
+  address: BUSINESS_ADDRESS,
 };
 
 const breadcrumbs = (...items: [string, string][]) => ({
@@ -77,7 +76,8 @@ const serviceLinks = () =>
   list(serviceContentData.map((s) => `${link(`/${s.key}/massachusetts`, s.title)} — ${esc(s.tagline)}`));
 
 async function home(): Promise<SeoPage> {
-  const [locations, articles] = await Promise.all([activeLocations(), publishedArticles()]);
+  const [locations, articles, facilities] = await Promise.all([activeLocations(), publishedArticles(), publishedFacilities()]);
+  const open = facilities.filter((x) => x.isClosed !== "yes" && x.businessStatus !== "CLOSED_PERMANENTLY").length;
   return withPageMeta("home", {
     title: `Massachusetts Private Pay In-Home Senior Care | ${SITE_NAME}`,
     description:
@@ -88,6 +88,7 @@ async function home(): Promise<SeoPage> {
       `<h1>Compassionate In-Home Care for Your Family</h1>` +
       `<p>Private pay in-home care for seniors across Massachusetts.</p>` +
       `<p>${link("/consultation", "Request a care consultation")}</p>` +
+      `<p>${link("/facilities", `Browse ${open} senior care facilities`)} across Massachusetts.</p>` +
       `<h2>Our services</h2>${serviceLinks()}` +
       `<h2>Communities we serve</h2>${list(locations.map((l) => link(`/locations/${l.slug}`, `${l.name}, MA`)))}` +
       `<h2>Latest articles</h2>${list(articles.slice(0, 12).map((a) => link(`/articles/${a.slug}`, a.title)))}`,
@@ -173,48 +174,9 @@ async function facilityIndex(type?: string): Promise<SeoPage> {
       itemList(facilities.map((f) => ({ name: f.name, path: `/facility/${f.slug}` }))),
     ],
     body:
-      `<h1>${esc(label)} in Massachusetts</h1>` +
+      `<h1>${esc(label)} in Massachusetts</h1><p>${facilities.length} facilities found</p>` +
       list(Object.entries(FACILITY_TYPES).map(([k, v]) => link(`/facilities/${k}`, v))) +
       list(facilities.map((f) => `${link(`/facility/${f.slug}`, f.name)} — ${esc(f.city)}, ${esc(f.state)}`)),
-  };
-}
-
-async function facility(slug: string): Promise<SeoPage> {
-  const path = `/facility/${slug}`;
-  const f = await storage.getFacilityBySlug(slug);
-  if (!f || f.status !== "published") return notFound(path);
-  const typeLabel = FACILITY_TYPES[f.facilityType] ?? "Senior Care";
-  const address = [f.address, f.city, f.state, f.zipCode].filter(Boolean).join(", ");
-  return {
-    title: f.metaTitle || `${f.name} | ${typeLabel} in ${f.city}, MA`,
-    description: f.metaDescription || truncate(f.description || `${f.name}, ${typeLabel} in ${f.city}, Massachusetts.`),
-    canonicalPath: path,
-    noindex: !isFacilityIndexable(f),
-    image: f.heroImageUrl,
-    jsonLd: [
-      {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        name: f.name,
-        url: absoluteUrl(path),
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: f.address,
-          addressLocality: f.city,
-          addressRegion: f.state,
-          postalCode: f.zipCode ?? undefined,
-        },
-        telephone: f.phone ?? undefined,
-      },
-      breadcrumbs(["Facilities", "/facilities"], [f.name, path]),
-    ],
-    body:
-      `<h1>${esc(f.name)}</h1><p>${esc(typeLabel)} — ${esc(address)}</p>` +
-      (f.isClosed === "yes" ? `<p><strong>This facility is permanently closed.</strong></p>` : "") +
-      (f.phone ? `<p>Phone: ${link(`tel:${f.phone}`, f.phone)}</p>` : "") +
-      paragraphs(f.description) +
-      list((f.services ?? []).map(esc)) +
-      `<p>${link(`/facilities/${f.facilityType}`, `More ${typeLabel.toLowerCase()}`)}</p>`,
   };
 }
 
@@ -224,6 +186,7 @@ async function location(slug: string, requestPath: string): Promise<SeoPage> {
   const loc =
     (await storage.getMaLocationBySlug(slug)) ?? (await storage.getMaLocationBySlug(slug.replace(/-ma$/, "")));
   if (!loc || loc.isActive !== "yes") return notFound(requestPath);
+  const nearby = await nearbyFacilities(loc.name);
   const path = `/locations/${loc.slug}`;
   return withPageMeta(`city-${loc.slug}`, {
     title: `${loc.name} In-Home Care Services | Private Pay Senior Care | ${SITE_NAME}`,
@@ -245,6 +208,8 @@ async function location(slug: string, requestPath: string): Promise<SeoPage> {
       `<h1>In-Home Senior Care in ${esc(loc.name)}, MA</h1>` +
       `<p>Serving ${esc(loc.name)} and ${esc(loc.county)} County.</p>` +
       paragraphs(loc.description) +
+      nearby +
+      `<h2>Care types in ${esc(loc.name)}</h2>${list(Object.entries(careTypeDisplayNames).map(([k, v]) => link(`/${k}/massachusetts/${loc.slug}-ma`, `${v} in ${loc.name}`)))}` +
       `<h2>Care services</h2>${serviceLinks()}` +
       `<p>${link("/consultation", "Request a care consultation")}</p>`,
   });
@@ -266,6 +231,7 @@ async function podcastIndex(): Promise<SeoPage> {
     title: `Care Podcasts | ${SITE_NAME}`,
     description: "Caregiver stories, expert interviews, health topics and caregiving tips for Massachusetts families.",
     canonicalPath: "/podcasts",
+    noindex: !podcasts.length,
     jsonLd: [
       breadcrumbs(["Podcasts", "/podcasts"]),
       itemList(podcasts.map((p) => ({ name: p.title, path: `/podcasts/${p.slug}` }))),
@@ -287,7 +253,10 @@ async function podcast(slug: string): Promise<SeoPage> {
     canonicalPath: path,
     image: p.thumbnailUrl,
     jsonLd: [
-      { "@context": "https://schema.org", "@type": "PodcastEpisode", name: p.title, description, url: absoluteUrl(path) },
+      {
+        "@context": "https://schema.org", "@type": "PodcastEpisode", name: p.title, description, url: absoluteUrl(path),
+        datePublished: p.publishedAt ?? p.createdAt,
+      },
       breadcrumbs(["Podcasts", "/podcasts"], [p.title, path]),
     ],
     body:
@@ -296,13 +265,33 @@ async function podcast(slug: string): Promise<SeoPage> {
   };
 }
 
-/** Returns server-rendered content for a public path, or null when the path is client-only. */
+// Screens that are deliberately not server-rendered (forms reached by invitation, sign-in, directory alias).
+const CLIENT_ONLY = new Set([
+  "/application-thank-you", "/directory", "/intake", "/non-solicitation-agreement", "/initial-assessment",
+  "/caregiver-log", "/hipaa-acknowledgment", "/system-requirements",
+]);
+
+/** Returns server-rendered content for a public path, null for client-only screens, or a 404 page. */
 export async function renderSeoPage(pathname: string): Promise<SeoPage | null> {
   const path = pathname.replace(/\/+$/, "") || "/";
+  if (CLIENT_ONLY.has(path)) return null;
+  return (await findPage(path)) ?? notFound(path);
+}
+
+async function findPage(path: string): Promise<SeoPage | null> {
+  const fixed = await staticPage(path);
+  if (fixed) return withPageMeta(path.slice(1).replace(/\//g, "-"), fixed);
+
   const [first, second, ...rest] = path.slice(1).split("/");
   if (rest.length) {
-    if (rest.length > 1 || second !== "massachusetts" || !isCareType(first)) return null;
-    return (await careCityPage(first, rest[0], path)) ?? notFound(path);
+    if (rest.length > 1 || second !== "massachusetts") return null;
+    if (first === "concierge-services" || first === "non-medical-transportation") {
+      // /city-ma is an alternative spelling of /city.
+      const city = rest[0].replace(/-ma$/, "");
+      if (!SERVICE_CITIES.includes(city)) return null;
+      return staticPage(`/${first}/massachusetts/${city}`);
+    }
+    return isCareType(first) ? careCityPage(first, rest[0], path) : null;
   }
 
   if (!second) {
@@ -313,21 +302,25 @@ export async function renderSeoPage(pathname: string): Promise<SeoPage | null> {
       case "facilities": return facilityIndex();
       case "locations": return locationIndex();
       case "podcasts": return podcastIndex();
+      case "videos": return videoIndex();
       default: return null;
     }
   }
 
   switch (first) {
     case "articles": return article(second);
-    case "facility": return facility(second);
+    case "facility": return facilityPage(second, path);
     case "facilities": {
       if (second in FACILITY_TYPES) return facilityIndex(second);
       const f = await storage.getFacilityBySlug(second);
-      return f?.status === "published" ? { ...notFound(path), redirect: `/facility/${f.slug}` } : notFound(path);
+      return f?.status === "published" ? { ...notFound(path), redirect: `/facility/${f.slug}` } : null;
     }
     case "senior-care":
     case "locations": return location(second, path);
     case "podcasts": return podcast(second);
+    case "videos": return videoPage(second, path);
+    case "caregivers": return caregiverPage(second, path);
+    case "quiz": return quizPage(second, path);
     default: return null;
   }
 }

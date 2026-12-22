@@ -198,7 +198,7 @@ export const articlesBatch5: ArticleSeed[] = [
 <p>Read our guide on <a href="/articles/preventing-caregiver-burnout-self-care">preventing caregiver burnout</a>.</p>
 
 <h2>Getting Professional Support</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for stroke recovery support. Our caregivers can help with:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for stroke recovery support. Our caregivers can help with:</p>
 <ul>
   <li>Personal care and mobility assistance</li>
   <li>Exercise and rehabilitation practice</li>
@@ -207,7 +207,7 @@ export const articlesBatch5: ArticleSeed[] = [
   <li>Companionship and emotional support</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "How long does stroke recovery take?",
@@ -429,7 +429,7 @@ export const articlesBatch5: ArticleSeed[] = [
   <li>Offering companionship and emotional support</li>
 </ul>
 
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> to discuss how we can help. Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> to discuss how we can help. Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Is exercise good or bad for arthritis?",
@@ -666,7 +666,7 @@ export const articlesBatch5: ArticleSeed[] = [
 </ul>
 
 <h2>Getting Professional Support</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for COPD care support:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for COPD care support:</p>
 <ul>
   <li>Medication reminders and inhaler assistance</li>
   <li>Oxygen monitoring and safety</li>
@@ -675,7 +675,7 @@ export const articlesBatch5: ArticleSeed[] = [
   <li>Transportation to pulmonary appointments</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Can COPD be cured?",
@@ -921,7 +921,7 @@ export const articlesBatch5: ArticleSeed[] = [
 <h2>Technology + Human Care</h2>
 <p>Technology enhances but doesn't replace human care. The best approach combines technology with <a href="/services">professional home care</a> for comprehensive support.</p>
 
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> to discuss how our caregivers work alongside technology to keep your loved one safe. Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> to discuss how our caregivers work alongside technology to keep your loved one safe. Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Are medical alert systems worth the cost?",
@@ -1136,7 +1136,7 @@ export const articlesBatch5: ArticleSeed[] = [
 <h2>Getting Started</h2>
 <p>Don't wait for a crisis. Complete your advance directives while you're healthy and thinking clearly. Have the conversations with your loved ones now.</p>
 
-<p>For help arranging care that respects your loved one's wishes, <a href="/contact">contact PrivateInHomeCareGiver</a>. Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>For help arranging care that respects your loved one's wishes, <a href="/consultation">contact PrivateInHomeCareGiver</a>. Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Are advance directives legally binding?",

@@ -1,3 +1,4 @@
+import { brandTitle } from "@shared/seo";
 import { useRoute } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useEditor, EditorContent } from '@tiptap/react';
@@ -296,7 +297,7 @@ export default function ArticlePage() {
   return (
     <>
       <Helmet>
-        <title>{article.metaTitle || article.title} | Private InHome CareGiver</title>
+        <title>{brandTitle(article.metaTitle || article.title)}</title>
         <meta name="description" content={article.metaDescription || article.excerpt || ''} />
         
         <link rel="canonical" href={canonicalUrl} />

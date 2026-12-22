@@ -164,7 +164,7 @@ export const articlesBatch4: ArticleSeed[] = [
 
 <h2>Getting Started with Companion Care</h2>
 
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> to learn about companion care services. We:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> to learn about companion care services. We:</p>
 <ul>
   <li>Carefully match companions based on interests and personality</li>
   <li>Provide flexible scheduling—a few hours weekly to daily visits</li>
@@ -172,7 +172,7 @@ export const articlesBatch4: ArticleSeed[] = [
   <li>Communicate regularly with families</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "How is companion care different from personal care?",
@@ -469,9 +469,9 @@ export const articlesBatch4: ArticleSeed[] = [
 
 <h2>Ready to Learn More?</h2>
 
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> to discuss your family's needs. We welcome your questions and are happy to explain our approach to care.</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> to discuss your family's needs. We welcome your questions and are happy to explain our approach to care.</p>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "What's the difference between a home care agency and a registry?",
@@ -674,9 +674,9 @@ export const articlesBatch4: ArticleSeed[] = [
 
 <h2>Getting Support</h2>
 
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> to explore how professional care can support your family. Sometimes bringing in outside help is the best way to preserve family relationships while ensuring your parent receives quality care.</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> to explore how professional care can support your family. Sometimes bringing in outside help is the best way to preserve family relationships while ensuring your parent receives quality care.</p>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "What if my siblings refuse to help with our parent's care?",
@@ -911,7 +911,7 @@ export const articlesBatch4: ArticleSeed[] = [
 
 <h2>Getting Professional Support</h2>
 
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for Parkinson's-experienced caregivers who understand:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for Parkinson's-experienced caregivers who understand:</p>
 <ul>
   <li>The importance of medication timing</li>
   <li>Mobility assistance and fall prevention</li>
@@ -919,7 +919,7 @@ export const articlesBatch4: ArticleSeed[] = [
   <li>Managing "on" and "off" periods</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "How is Parkinson's disease different from Parkinsonism?",
@@ -1185,7 +1185,7 @@ export const articlesBatch4: ArticleSeed[] = [
 
 <h2>Getting Professional Support</h2>
 
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for caregivers experienced in diabetes support:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for caregivers experienced in diabetes support:</p>
 <ul>
   <li>Meal preparation following dietary guidelines</li>
   <li>Medication reminders</li>
@@ -1194,7 +1194,7 @@ export const articlesBatch4: ArticleSeed[] = [
   <li>Transportation to medical appointments</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Can a home care aide check blood sugar and give insulin?",

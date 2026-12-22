@@ -133,7 +133,7 @@ export const articlesBatch10: ArticleSeed[] = [
 <h2>Getting Help</h2>
 <p>Contact a Veterans Service Organization (VFW, American Legion, DAV) for free application assistance.</p>
 
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> to learn about our services for veterans. Call <strong>(617) 555-CARE</strong>.</p>`,
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> to learn about our services for veterans. Call <strong>(617) 686-0595</strong>.</p>`,
     faqs: [
       {
         question: "How long does it take to get VA Aid and Attendance?",
@@ -301,7 +301,7 @@ export const articlesBatch10: ArticleSeed[] = [
   <li><strong>Caregiver support groups:</strong> Many address grief as part of their work</li>
 </ul>
 
-<p>If you're currently caregiving and need support, <a href="/contact">contact PrivateInHomeCareGiver</a>. Our caregivers can provide respite so you have time for yourself. Call <strong>(617) 555-CARE</strong>.</p>`,
+<p>If you're currently caregiving and need support, <a href="/consultation">contact PrivateInHomeCareGiver</a>. Our caregivers can provide respite so you have time for yourself. Call <strong>(617) 686-0595</strong>.</p>`,
     faqs: [
       {
         question: "Is it normal to grieve before someone dies?",
@@ -476,7 +476,7 @@ export const articlesBatch10: ArticleSeed[] = [
 <p>May need to limit potassium, phosphorus, and sodium. See our <a href="/articles/kidney-disease-care-seniors-ckd-management">kidney disease guide</a>.</p>
 
 <h2>Caregiver Support</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for caregivers who can help with:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for caregivers who can help with:</p>
 <ul>
   <li>Meal planning and preparation</li>
   <li>Grocery shopping</li>
@@ -484,7 +484,7 @@ export const articlesBatch10: ArticleSeed[] = [
   <li>Monitoring nutrition and hydration</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Why is my elderly parent not eating much?",
@@ -643,7 +643,7 @@ export const articlesBatch10: ArticleSeed[] = [
 </ul>
 
 <h2>Getting Support</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for caregivers who provide:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for caregivers who provide:</p>
 <ul>
   <li>Companionship and engagement activities</li>
   <li>Accompanying to social activities</li>
@@ -651,7 +651,7 @@ export const articlesBatch10: ArticleSeed[] = [
   <li>Cognitive stimulation</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "What activities are good for someone with dementia?",
@@ -824,7 +824,7 @@ export const articlesBatch10: ArticleSeed[] = [
 </ul>
 
 <h2>Getting Started</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for respite care services:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for respite care services:</p>
 <ul>
   <li>In-home respite for hours or days</li>
   <li>Regular scheduled breaks</li>
@@ -832,7 +832,7 @@ export const articlesBatch10: ArticleSeed[] = [
   <li>Vacation coverage</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "How often should a family caregiver take respite?",

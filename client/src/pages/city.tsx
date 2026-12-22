@@ -1,3 +1,5 @@
+import NearbyFacilities from "@/components/NearbyFacilities";
+import { BUSINESS_ADDRESS } from "@shared/seo";
 import { useRoute } from "wouter";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -170,13 +172,7 @@ export default function CityPage() {
       email: "info@privateinhomecaregiver.com",
       paymentAccepted: "Private Pay, Long-term Care Insurance, VA Benefits",
       currenciesAccepted: "USD",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: cityName,
-        addressRegion: "MA",
-        postalCode: zipCode,
-        addressCountry: "US"
-      },
+      address: BUSINESS_ADDRESS,
       areaServed: [
         {
           "@type": "City",
@@ -711,6 +707,7 @@ export default function CityPage() {
             </div>
           </div>
         </section>
+        <NearbyFacilities city={cityName} />
       </main>
     </>
   );

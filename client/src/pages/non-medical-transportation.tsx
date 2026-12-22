@@ -1,3 +1,4 @@
+import { BUSINESS_ADDRESS, BUSINESS_PHONE } from "@shared/seo";
 import { useEffect } from "react";
 import { Helmet } from "react-helmet";
 import { Link } from "wouter";
@@ -214,12 +215,8 @@ export default function NonMedicalTransportationPage() {
     "provider": {
       "@type": "Organization",
       "name": "Private InHome Caregiver",
-      "address": {
-        "@type": "PostalAddress",
-        "addressRegion": "Massachusetts",
-        "addressCountry": "US"
-      },
-      "telephone": "(617) 555-0123",
+      "address": BUSINESS_ADDRESS,
+      "telephone": BUSINESS_PHONE,
       "areaServed": {
         "@type": "State",
         "name": "Massachusetts"
@@ -248,17 +245,7 @@ export default function NonMedicalTransportationPage() {
     "@type": "LocalBusiness",
     "name": "Private InHome CareGiver - Senior Transportation",
     "description": "Private pay non-medical senior transportation throughout Massachusetts",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Boston",
-      "addressRegion": "MA",
-      "addressCountry": "US"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": "42.3601",
-      "longitude": "-71.0589"
-    },
+    "address": BUSINESS_ADDRESS,
     "areaServed": [
       { "@type": "City", "name": "Boston" },
       { "@type": "City", "name": "Cambridge" },
@@ -308,7 +295,7 @@ export default function NonMedicalTransportationPage() {
         <meta name="bingbot" content="index, follow" />
         <meta name="author" content="Private InHome CareGiver" />
         <meta name="publisher" content="Private InHome CareGiver" />
-        <meta name="copyright" content="2025 Private InHome CareGiver" />
+        <meta name="copyright" content="Private InHome CareGiver" />
         <meta name="topic" content="Senior Transportation, Non-Medical Rides, Elder Care, Wheelchair Transport" />
         <meta name="summary" content="Private pay non-medical transportation for seniors in Massachusetts offering door-through-door service for medical appointments, dialysis, shopping, and social activities. Wheelchair accessible vehicles throughout Boston, Cambridge, Worcester and 60+ MA cities." />
         <meta name="abstract" content="Professional non-medical transportation for Massachusetts seniors including medical appointment rides, dialysis transport, shopping trips, and social activities. Private pay only with wheelchair accessible vehicles and trained companion drivers." />
@@ -369,9 +356,9 @@ export default function NonMedicalTransportationPage() {
                   </Link>
                 </Button>
                 <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-md border-white/30 text-white hover:bg-white/20 gap-2" asChild>
-                  <a href="tel:+16175550123">
+                  <a href="tel:+16176860595">
                     <Phone className="w-5 h-5" />
-                    (617) 555-0123
+                    (617) 686-0595
                   </a>
                 </Button>
               </div>
@@ -591,9 +578,9 @@ export default function NonMedicalTransportationPage() {
                 </a>
               </Button>
               <Button size="lg" variant="outline" className="bg-transparent border-white/30 text-white hover:bg-white/10 gap-2" asChild>
-                <a href="tel:+16175550123">
+                <a href="tel:+16176860595">
                   <Phone className="w-5 h-5" />
-                  (617) 555-0123
+                  (617) 686-0595
                 </a>
               </Button>
             </div>

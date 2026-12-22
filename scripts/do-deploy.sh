@@ -121,8 +121,14 @@ if [ "\$SKIP_BUILD" = "false" ]; then
 fi
 
 echo "--- update nginx config ---"
-cp nginx/privateinhomecaregiver.conf /etc/nginx/sites-available/privateinhomecaregiver.conf
-nginx -t
+# sites-enabled links to the file without the .conf ending.
+cp /etc/nginx/sites-available/privateinhomecaregiver /root/nginx-privateinhomecaregiver.bak
+cp nginx/privateinhomecaregiver.conf /etc/nginx/sites-available/privateinhomecaregiver
+if ! nginx -t; then
+  cp /root/nginx-privateinhomecaregiver.bak /etc/nginx/sites-available/privateinhomecaregiver
+  echo "ERROR: new nginx config rejected; previous one restored." >&2
+  exit 1
+fi
 systemctl reload nginx
 echo "nginx reloaded"
 

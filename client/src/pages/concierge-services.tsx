@@ -1,3 +1,4 @@
+import { BUSINESS_ADDRESS, BUSINESS_PHONE } from "@shared/seo";
 import { useEffect } from "react";
 import { Helmet } from "react-helmet";
 import { Link } from "wouter";
@@ -203,12 +204,8 @@ export default function ConciergeServicesPage() {
     "provider": {
       "@type": "Organization",
       "name": "Private InHome Caregiver",
-      "address": {
-        "@type": "PostalAddress",
-        "addressRegion": "Massachusetts",
-        "addressCountry": "US"
-      },
-      "telephone": "(617) 555-0123",
+      "address": BUSINESS_ADDRESS,
+      "telephone": BUSINESS_PHONE,
       "areaServed": {
         "@type": "State",
         "name": "Massachusetts"
@@ -237,17 +234,7 @@ export default function ConciergeServicesPage() {
     "@type": "LocalBusiness",
     "name": "Private InHome CareGiver - Concierge Services",
     "description": "Private pay senior concierge services throughout Massachusetts",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Boston",
-      "addressRegion": "MA",
-      "addressCountry": "US"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": "42.3601",
-      "longitude": "-71.0589"
-    },
+    "address": BUSINESS_ADDRESS,
     "areaServed": [
       { "@type": "City", "name": "Boston" },
       { "@type": "City", "name": "Cambridge" },
@@ -297,7 +284,7 @@ export default function ConciergeServicesPage() {
         <meta name="bingbot" content="index, follow" />
         <meta name="author" content="Private InHome CareGiver" />
         <meta name="publisher" content="Private InHome CareGiver" />
-        <meta name="copyright" content="2025 Private InHome CareGiver" />
+        <meta name="copyright" content="Private InHome CareGiver" />
         <meta name="topic" content="Senior Care Services, Concierge Services, Elder Care, In-Home Care" />
         <meta name="summary" content="Private pay senior concierge services in Massachusetts offering errand running, appointment coordination, meal planning, medication management support, and lifestyle assistance for elderly throughout Boston, Cambridge, Worcester and 60+ MA cities." />
         <meta name="abstract" content="Professional non-medical concierge services for Massachusetts seniors including shopping assistance, appointment accompaniment, home organization, and daily living support. Private pay only with transparent pricing." />
@@ -358,9 +345,9 @@ export default function ConciergeServicesPage() {
                   </Link>
                 </Button>
                 <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-md border-white/30 text-white hover:bg-white/20 gap-2" asChild>
-                  <a href="tel:+16175550123">
+                  <a href="tel:+16176860595">
                     <Phone className="w-5 h-5" />
-                    (617) 555-0123
+                    (617) 686-0595
                   </a>
                 </Button>
               </div>
@@ -581,9 +568,9 @@ export default function ConciergeServicesPage() {
                 </Link>
               </Button>
               <Button size="lg" variant="outline" className="bg-transparent border-white/30 text-white hover:bg-white/10 gap-2" asChild>
-                <a href="tel:+16175550123">
+                <a href="tel:+16176860595">
                   <Phone className="w-5 h-5" />
-                  (617) 555-0123
+                  (617) 686-0595
                 </a>
               </Button>
             </div>

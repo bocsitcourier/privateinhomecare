@@ -122,7 +122,7 @@ export const articlesBatch9: ArticleSeed[] = [
 </ul>
 
 <h2>Caregiver Support</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for help with:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for help with:</p>
 <ul>
   <li>Fall prevention and safety supervision</li>
   <li>Meal preparation with calcium-rich foods</li>
@@ -131,7 +131,7 @@ export const articlesBatch9: ArticleSeed[] = [
   <li>Home safety monitoring</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Can osteoporosis be reversed?",
@@ -274,7 +274,7 @@ export const articlesBatch9: ArticleSeed[] = [
 </ul>
 
 <h2>Caregiver Support</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> if you need help with:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> if you need help with:</p>
 <ul>
   <li>Nighttime supervision for safety</li>
   <li>Overnight care for those needing assistance at night</li>
@@ -282,7 +282,7 @@ export const articlesBatch9: ArticleSeed[] = [
   <li>Respite so family caregivers can rest</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Are sleeping pills safe for older adults?",
@@ -442,7 +442,7 @@ export const articlesBatch9: ArticleSeed[] = [
 </ul>
 
 <h2>Getting Support</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for personal care assistance including:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for personal care assistance including:</p>
 <ul>
   <li>Bathing with gentle skin care techniques</li>
   <li>Skin inspection and reporting</li>
@@ -450,7 +450,7 @@ export const articlesBatch9: ArticleSeed[] = [
   <li>Incontinence care</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Why does elderly skin tear so easily?",
@@ -630,7 +630,7 @@ export const articlesBatch9: ArticleSeed[] = [
 </ul>
 
 <h2>Getting Support</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for caregivers who can assist with:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for caregivers who can assist with:</p>
 <ul>
   <li>Comfort measures and positioning</li>
   <li>Medication reminders</li>
@@ -638,7 +638,7 @@ export const articlesBatch9: ArticleSeed[] = [
   <li>Communicating with healthcare providers</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Why might an elderly person not report pain?",
@@ -798,7 +798,7 @@ export const articlesBatch9: ArticleSeed[] = [
 
 <p>For non-medical home care, see our guide on <a href="/articles/paying-for-in-home-care-massachusetts-resources">paying for in-home care</a>.</p>
 
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for information about our services. Call <strong>(617) 555-CARE</strong>.</p>`,
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for information about our services. Call <strong>(617) 686-0595</strong>.</p>`,
     faqs: [
       {
         question: "Does Medicare cover home care?",

@@ -154,7 +154,7 @@ export const articlesBatch8: ArticleSeed[] = [
 </ul>
 
 <h2>Getting Transportation Support</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> for caregivers who provide transportation:</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> for caregivers who provide transportation:</p>
 <ul>
   <li>Transportation to medical appointments</li>
   <li>Grocery shopping and errands</li>
@@ -162,7 +162,7 @@ export const articlesBatch8: ArticleSeed[] = [
   <li>Door-through-door assistance</li>
 </ul>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Does Medicare cover transportation to medical appointments?",
@@ -366,7 +366,7 @@ export const articlesBatch8: ArticleSeed[] = [
 <h2>Getting Started</h2>
 <p>For more safety recommendations, see our <a href="/articles/home-safety-checklist-seniors-fall-prevention">home safety checklist</a>.</p>
 
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> to discuss how home care can complement home modifications. Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> to discuss how home care can complement home modifications. Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "What are the most important home modifications for safety?",
@@ -527,7 +527,7 @@ export const articlesBatch8: ArticleSeed[] = [
 
 <p>For information about <a href="/articles/paying-for-in-home-care-massachusetts-resources">paying for home care</a>, see our comprehensive guide.</p>
 
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> to learn about care options. Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> to learn about care options. Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "Can I keep my house and still qualify for MassHealth?",
@@ -691,9 +691,9 @@ export const articlesBatch8: ArticleSeed[] = [
 </ul>
 
 <h2>Getting Support</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> to discuss care options that might work for your family. Sometimes having information about what's available makes conversations easier.</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> to discuss care options that might work for your family. Sometimes having information about what's available makes conversations easier.</p>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "What if my parent gets angry when I bring up care needs?",
@@ -896,9 +896,9 @@ export const articlesBatch8: ArticleSeed[] = [
 </ul>
 
 <h2>Getting Started</h2>
-<p><a href="/contact">Contact PrivateInHomeCareGiver</a> to discuss 24-hour care options for your family. We can help you evaluate what type of care would best meet your loved one's needs.</p>
+<p><a href="/consultation">Contact PrivateInHomeCareGiver</a> to discuss 24-hour care options for your family. We can help you evaluate what type of care would best meet your loved one's needs.</p>
 
-<p>Call <strong>(617) 555-CARE</strong> or <a href="/contact">schedule a consultation</a>.</p>`,
+<p>Call <strong>(617) 686-0595</strong> or <a href="/consultation">schedule a consultation</a>.</p>`,
     faqs: [
       {
         question: "What's the difference between live-in care and 24-hour care?",

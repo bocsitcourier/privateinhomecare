@@ -1,3 +1,4 @@
+import { BUSINESS_ADDRESS } from "@shared/seo";
 import { useEffect, useMemo, useState, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
@@ -19,6 +20,8 @@ import careCoordinatorImage from "@assets/find-trustworthy-in-home-caregiver-ser
 import susanImage from "@assets/susan-testimonial.png";
 import carlosImage from "@assets/carlos-testimonial.png";
 import evelynImage from "@assets/evelyn-testimonial.png";
+
+const CITIES_WITHOUT_PAGE = new Set(["Berkshires", "Charlestown", "Chatham", "Marblehead", "Mashpee", "Melrose", "Northborough", "Seacoast", "Wellesley", "Westport"]);
 
 const DEMO_JOBS = [
   { id: 1, title: "PCA — Dementia Support (Newton)", type: "Part-time", desc: "4 hours/day, 5 days/week. Dementia experience preferred. $22/hr" },
@@ -219,7 +222,11 @@ export default function Home() {
   const [showFullAbout, setShowFullAbout] = useState(false);
   const contactRef = useRef<HTMLElement>(null);
 
-  const { data: articles } = useQuery<Article[]>({
+  const { data: facilityCount } = useQuery<{ count: number }>({
+    queryKey: ["/api/facility-count"],
+  });
+
+  const { data: articles, isLoading: articlesLoading, isError: articlesFailed } = useQuery<Article[]>({
     queryKey: ["/api/articles"],
   });
 
@@ -285,14 +292,7 @@ export default function Home() {
           "Private in-home personal care, companionship, homemaking and dementia care across Massachusetts.",
         telephone: "+1-617-686-0595",
         priceRange: "$$",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "3 Cabot Place, Ste. 10A",
-          addressLocality: "Stoughton",
-          addressRegion: "MA",
-          postalCode: "02072",
-          addressCountry: "US",
-        },
+        address: BUSINESS_ADDRESS,
 
         // ★ Add the aggregate rating summary
         ...(totalReviews > 0 && {
@@ -543,7 +543,7 @@ export default function Home() {
                     </div>
                     <h4 className="font-semibold text-lg mb-2">Facility Directory</h4>
                     <p className="text-sm text-muted-foreground mb-3">
-                      Browse 68+ senior care facilities across all 14 Massachusetts counties
+                      Browse {facilityCount ? `${facilityCount.count} ` : ""}senior care facilities across all 14 Massachusetts counties
                     </p>
                     <span className="text-primary text-sm font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all">
                       Explore Facilities <ArrowRight className="w-4 h-4" />
@@ -700,6 +700,9 @@ export default function Home() {
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
             {CITIES.map((city) => {
               const citySlug = city.toLowerCase().replace(/\s+/g, '-');
+              if (CITIES_WITHOUT_PAGE.has(city)) {
+                return <span key={city} className="p-2 text-center text-sm text-muted-foreground">{city}</span>;
+              }
               return (
                 <Link
                   key={city}
@@ -831,7 +834,11 @@ export default function Home() {
               const categoryArticles = getArticlesByCategory(category);
               return (
                 <TabsContent key={category} value={category}>
-                  {publishedArticles.length === 0 ? (
+                  {articlesLoading || articlesFailed ? (
+                    <p className="text-center text-muted-foreground py-12">
+                      {articlesLoading ? "Loading articles..." : <a href="/articles" className="underline">Browse all articles</a>}
+                    </p>
+                  ) : publishedArticles.length === 0 ? (
                     <Card>
                       <CardContent className="p-12 text-center">
                         <p className="text-muted-foreground">

@@ -676,7 +676,8 @@ export const careTypeEnum = [
   "dementia-care",
   "respite-care",
   "live-in-care",
-  "post-hospital-care"
+  "post-hospital-care",
+  "overnight-care"
 ] as const;
 export type CareType = typeof careTypeEnum[number];
 
@@ -688,7 +689,8 @@ export const careTypeDisplayNames: Record<CareType, string> = {
   "dementia-care": "Dementia & Memory Care",
   "respite-care": "Respite Care",
   "live-in-care": "Live-In Care",
-  "post-hospital-care": "Post-Hospital Care"
+  "post-hospital-care": "Post-Hospital Care",
+  "overnight-care": "Overnight Care"
 };
 
 // Massachusetts locations (cities/towns)
