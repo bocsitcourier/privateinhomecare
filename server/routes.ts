@@ -7300,11 +7300,9 @@ ${faqJsonLd}
       }
 
       // Send email notification
-      if (process.env.RESEND_API_KEY) {
+      {
         try {
           const emailTo = process.env.HR_EMAIL || "info@privateinhomecaregiver.com";
-          const { Resend } = await import("resend");
-          const resend = new Resend(process.env.RESEND_API_KEY);
 
           const responsesSummary = responses && Array.isArray(responses) 
             ? responses.map((r: any) => {
@@ -7313,29 +7311,30 @@ ${faqJsonLd}
               }).join('\n')
             : 'No responses recorded';
 
-          await resend.emails.send({
-            from: "Private InHome CareGiver <onboarding@resend.dev>",
+          const escape = (v: unknown) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+          const sent = await sendEmail({
             to: emailTo,
             subject: `New Quiz Lead: ${quiz.title} - ${urgencyLevel.toUpperCase()} Priority`,
             html: `
               <h2>New Quiz Lead Received</h2>
-              <p><strong>Quiz:</strong> ${quiz.title}</p>
+              <p><strong>Quiz:</strong> ${escape(quiz.title)}</p>
               <p><strong>Priority:</strong> ${urgencyLevel.toUpperCase()}</p>
               <p><strong>Lead Score:</strong> ${totalScore}</p>
               <hr>
               <h3>Contact Information</h3>
-              <p><strong>Name:</strong> ${name}</p>
-              <p><strong>Email:</strong> ${email}</p>
-              <p><strong>Phone:</strong> ${phone || 'Not provided'}</p>
+              <p><strong>Name:</strong> ${escape(name)}</p>
+              <p><strong>Email:</strong> ${escape(email)}</p>
+              <p><strong>Phone:</strong> ${escape(phone || 'Not provided')}</p>
               <hr>
               <h3>Quiz Responses</h3>
-              <pre>${responsesSummary}</pre>
+              <pre>${escape(responsesSummary)}</pre>
               <hr>
-              <p><a href="${process.env.REPLIT_DEV_DOMAIN ? `https://${process.env.REPLIT_DEV_DOMAIN}` : ''}/admin/quiz-leads">View in Admin Dashboard</a></p>
+              <p><a href="${process.env.APP_URL || 'https://privateinhomecaregiver.com'}/admin/quiz-leads">View in Admin Dashboard</a></p>
             `,
           });
 
-          await storage.markQuizLeadEmailSent(lead.id);
+          if (sent.success) await storage.markQuizLeadEmailSent(lead.id);
         } catch (emailError) {
           console.error("Failed to send quiz lead email:", emailError);
         }

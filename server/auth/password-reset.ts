@@ -4,7 +4,7 @@ import { and, eq, gt, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
 import { passwordResetTokens, users } from "@shared/schema";
 import { db } from "../db";
-import { sendEmail } from "../email-utils";
+import { isEmailConfigured, sendEmail } from "../email-utils";
 import { destroyUserSessions } from "./sessions";
 
 const TTL_MS = 30 * 60 * 1000;
@@ -29,9 +29,9 @@ export async function createResetToken(userId: string): Promise<string> {
 }
 
 async function sendResetLink(email: string) {
-  if (!process.env.RESEND_API_KEY || !process.env.FROM_EMAIL) {
+  if (!isEmailConfigured()) {
     // Never fall back to printing the link: it is a password-equivalent secret.
-    console.warn("[PASSWORD-RESET] Email is not configured (set RESEND_API_KEY and FROM_EMAIL). No reset email was sent.");
+    console.warn("[PASSWORD-RESET] Email is not configured (set SMTP_USER and SMTP_PASS). No reset email was sent.");
     return;
   }
   const [admin] = await db.select().from(users).where(sql`lower(${users.email}) = ${email}`).limit(1);

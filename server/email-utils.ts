@@ -1,3 +1,5 @@
+import nodemailer, { type Transporter } from "nodemailer";
+
 interface EmailOptions {
   to: string;
   subject: string;
@@ -16,48 +18,43 @@ const escapeHtml = (s: unknown): string =>
 
 const safeUrlPart = (s: unknown): string => encodeURIComponent(String(s ?? '').trim());
 
+export const isEmailConfigured = () => Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
+
+let transport: Transporter | undefined;
+function gmail() {
+  transport ??= nodemailer.createTransport({
+    host: "smtp.gmail.com",
+    port: 465,
+    secure: true,
+    // Google shows app passwords in groups of four; the spaces are not part of the password.
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS!.replace(/\s/g, "") },
+    // Public forms wait for this call, so never let a stalled connection hang them.
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 20_000,
+  });
+  return transport;
+}
+
+// Logs never include addresses, bodies or credentials: bodies can hold health details and reset links.
 export async function sendEmail(options: EmailOptions): Promise<{ success: boolean; error?: string }> {
-  const resendApiKey = process.env.RESEND_API_KEY;
-
-  if (!resendApiKey) {
-    console.log('[EMAIL] Resend API key not configured. Email would have been sent:');
-    console.log('[EMAIL] To:', options.to);
-    console.log('[EMAIL] Subject:', options.subject);
-    if (process.env.NODE_ENV !== 'production') {
-      console.log('[EMAIL] Body:', options.html);
-    } else {
-      console.log('[EMAIL] Body: [redacted in production - configure RESEND_API_KEY to actually send]');
-    }
-    return { success: true };
+  if (!isEmailConfigured()) {
+    console.warn("[EMAIL] Not sent: set SMTP_USER and SMTP_PASS.");
+    return { success: false, error: "Email is not configured" };
   }
-
   try {
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${resendApiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: process.env.FROM_EMAIL || 'onboarding@resend.dev',
-        to: options.to,
-        subject: options.subject,
-        html: options.html,
-      }),
+    const info = await gmail().sendMail({
+      from: { name: "Private InHome CareGiver", address: process.env.SMTP_USER! },
+      to: options.to,
+      subject: options.subject,
+      html: options.html,
     });
-
-    if (!response.ok) {
-      const error = await response.json().catch(() => ({ message: 'Unknown error' }));
-      console.error('[EMAIL] Failed to send email:', error);
-      return { success: false, error: error.message || 'Failed to send email' };
-    }
-
-    const result = await response.json();
-    console.log('[EMAIL] Email sent successfully:', result.id);
+    console.log(`[EMAIL] Accepted by Gmail: ${String(info.response).slice(0, 3)} ${info.messageId}`);
     return { success: true };
   } catch (error: any) {
-    console.error('[EMAIL] Error sending email:', error);
-    return { success: false, error: error.message };
+    const reason = [error.code, error.responseCode].filter(Boolean).join(" ") || "send failed";
+    console.error("[EMAIL] Gmail SMTP failed:", reason);
+    return { success: false, error: reason };
   }
 }
 

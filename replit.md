@@ -51,7 +51,7 @@ HIPAA Technical Safeguards are implemented:
 - **Access Control**: reCAPTCHA v2 on 7 PHI form endpoints, session-based authentication for admin.
 - **PHI Field-Level Encryption Utility**: AES-256-GCM utility for future PHI field encryption.
 
-Content management supports draft/published states and uses TipTap. The platform includes a lead magnet system, a 4-step job application process, a consultation system, and a health care plan assessment intake form. A dual-purpose HIPAA NPP and consumer Privacy Policy is implemented. Automated email notifications are configured via Resend API. The Admin Dashboard offers comprehensive management with KPIs and filterable data.
+Content management supports draft/published states and uses TipTap. The platform includes a lead magnet system, a 4-step job application process, a consultation system, and a health care plan assessment intake form. A dual-purpose HIPAA NPP and consumer Privacy Policy is implemented. Automated email notifications are sent via Gmail SMTP. The Admin Dashboard offers comprehensive management with KPIs and filterable data.
 
 ### Key Architectural Decisions
 
@@ -68,7 +68,7 @@ Each podcast episode can have audio generated on demand via Google Gemini TTS (`
 
 ## External Dependencies
 
--   **Third-Party Services**: Google reCAPTCHA v2, Supabase (PostgreSQL), Resend (email delivery), Google Fonts CDN, Google Gemini TTS API (podcast audio).
+-   **Third-Party Services**: Google reCAPTCHA v2, Supabase (PostgreSQL), Gmail SMTP (email delivery), Google Fonts CDN, Google Gemini TTS API (podcast audio).
 -   **UI Libraries**: Radix UI, shadcn/ui, Lucide React.
 -   **Development Tools**: Drizzle Kit, esbuild.
 -   **Session Management**: `express-session`.
@@ -80,5 +80,5 @@ Each podcast episode can have audio generated on demand via Google Gemini TTS (`
 - Public content pages get their title, meta tags, JSON-LD and body from `server/seo/`. A new public content type needs an entry there and in the sitemap.
 - `client/public/robots.txt` is the only robots file (nginx serves it directly on the live server).
 - Facilities that are permanently closed or have a description under 50 characters are kept out of the sitemap and marked noindex (`shared/facility-seo.ts`).
-- Admin sign-in: password, or Google (needs `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CALLBACK_URL`). Google and password-reset email only work for the email saved in Admin Profile. Reset email needs `RESEND_API_KEY` and `FROM_EMAIL`.
+- Admin sign-in: password, or Google (needs `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CALLBACK_URL`). Google and password-reset email only work for the email saved in Admin Profile. All email goes through Gmail SMTP (`SMTP_USER`, `SMTP_PASS`); form notifications go to `HR_EMAIL` (default info@privateinhomecaregiver.com).
 - `migrations/0003_admin_email_password_reset.sql` is applied automatically at server startup.

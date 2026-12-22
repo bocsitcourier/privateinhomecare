@@ -114,3 +114,11 @@ require an operational change window on the droplet:
   point-in-time rollback, switch to a `releases/<sha>/` + `current` symlink
   layout and have the deploy script flip the symlink + restart only after
   health passes; on failure, flip back and restart.
+
+## Daily database backup
+
+`/etc/cron.d/privateinhomecare-backup` runs `deploy/backup-db.sh` (copied to `/usr/local/sbin/privateinhomecare-backup`) at 07:15 UTC and keeps 7 days in `/var/backups/postgres`. Log: `/var/log/privateinhomecare-backup.log`.
+
+Backups sit on the same disk as the database, so they do not protect against losing the server.
+
+Restore: `zcat /var/backups/postgres/daily_<stamp>.sql.gz | psql "$DATABASE_URL"`

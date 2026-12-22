@@ -81,12 +81,6 @@ const SERVICES_BY_CARE_TYPE: Record<string, { title: string; description: string
   ],
 };
 
-const DEFAULT_REVIEWS = [
-  { reviewerName: "Maria S.", reviewerLocation: "Family Member", rating: 5, reviewText: "The caregivers are professional, compassionate, and truly care about their clients. My mother loves her caregiver!" },
-  { reviewerName: "Robert T.", reviewerLocation: "Son of Client", rating: 5, reviewText: "We couldn't be happier with the care our father receives. The team is responsive and accommodating." },
-  { reviewerName: "Jennifer L.", reviewerLocation: "Daughter of Client", rating: 5, reviewText: "Finding quality in-home care was stressful until we found Private InHome CareGiver. They made everything easy." },
-];
-
 export default function CareTypeLocationPage() {
   const [, params] = useRoute("/:careType/massachusetts/:citySlug");
   const careTypeSlug = params?.careType;
@@ -122,7 +116,7 @@ export default function CareTypeLocationPage() {
 
   const services = SERVICES_BY_CARE_TYPE[careTypeSlug || "personal-care"] || SERVICES_BY_CARE_TYPE["personal-care"];
   const faqs = data?.faqs || [];
-  const reviews = data?.reviews?.length ? data.reviews : DEFAULT_REVIEWS;
+  const reviews = data?.reviews ?? [];
 
   const structuredData = useMemo(() => {
     const baseUrl = typeof window !== "undefined" ? window.location.origin : "https://privateinhomecaregiver.com";
@@ -421,6 +415,7 @@ export default function CareTypeLocationPage() {
       )}
 
       {/* Reviews Section */}
+      {reviews.length > 0 && (
       <section className="py-12 md:py-16" id="reviews">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold mb-8 text-center" data-testid="heading-reviews">
@@ -444,6 +439,7 @@ export default function CareTypeLocationPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* CTA Section */}
       <section className="py-12 md:py-16 bg-primary text-primary-foreground">
