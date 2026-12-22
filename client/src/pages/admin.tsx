@@ -144,6 +144,11 @@ export default function AdminPage() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const captchaRequired = Boolean(
+    import.meta.env.PROD &&
+    import.meta.env.VITE_RECAPTCHA_SITE_KEY &&
+    import.meta.env.VITE_DISABLE_RECAPTCHA !== "true"
+  );
 
   useEffect(() => {
     const checkAuthStatus = async () => {
@@ -173,8 +178,7 @@ export default function AdminPage() {
       return;
     }
     
-    const recaptchaDisabled = import.meta.env.VITE_DISABLE_RECAPTCHA === 'true';
-    if (import.meta.env.VITE_RECAPTCHA_SITE_KEY && !recaptchaDisabled && !captchaToken) {
+    if (captchaRequired && !captchaToken) {
       setError("Please complete the CAPTCHA verification");
       return;
     }
@@ -202,7 +206,7 @@ export default function AdminPage() {
         }
       } else {
         const data = await response.json().catch(() => ({ error: "Login failed" }));
-        setError(data.error || "Login failed. For demo use: demo123");
+        setError(data.error || "Invalid password. Please try again.");
         recaptchaRef.current?.reset();
         setCaptchaToken(null);
       }
@@ -305,6 +309,7 @@ export default function AdminPage() {
                 <Input
                   id="password"
                   type="password"
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter admin password"
@@ -313,7 +318,7 @@ export default function AdminPage() {
                 />
               </div>
 
-              {import.meta.env.VITE_RECAPTCHA_SITE_KEY && import.meta.env.VITE_DISABLE_RECAPTCHA !== 'true' && (
+              {captchaRequired && (
                 <div className="flex justify-center">
                   <ReCAPTCHA
                     ref={recaptchaRef}
@@ -335,19 +340,10 @@ export default function AdminPage() {
                 <Button
                   type="submit"
                   className="flex-1 h-11"
-                  disabled={import.meta.env.VITE_RECAPTCHA_SITE_KEY && import.meta.env.VITE_DISABLE_RECAPTCHA !== 'true' ? !captchaToken : false}
+                  disabled={captchaRequired ? !captchaToken : false}
                   data-testid="button-admin-login"
                 >
                   Sign In
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="h-11"
-                  onClick={() => setPassword("demo123")}
-                  data-testid="button-fill-demo"
-                >
-                  Demo
                 </Button>
               </div>
             </form>

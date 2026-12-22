@@ -20,20 +20,48 @@ export default function AdminModal({ open, onClose }: AdminModalProps) {
   const [inquiries, setInquiries] = useState<any[]>([]);
   const recaptchaRef = useRef<ReCAPTCHA>(null);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const captchaRequired = Boolean(
+    import.meta.env.PROD &&
+    import.meta.env.VITE_RECAPTCHA_SITE_KEY &&
+    import.meta.env.VITE_DISABLE_RECAPTCHA !== "true"
+  );
+
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    if (!captchaToken) {
+
+    if (!password.trim()) {
+      setError("Please enter a password");
+      return;
+    }
+
+    if (captchaRequired && !captchaToken) {
       setError("Please complete the CAPTCHA verification");
       return;
     }
 
-    if (password.trim() === "demo123") {
-      setAuthenticated(true);
-      setError("");
-      // Admin authenticated successfully
-    } else {
-      setError("Incorrect password. For demo use: demo123");
+    try {
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: "admin",
+          password: password.trim(),
+          captchaToken: captchaToken || undefined,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (response.ok && data.success) {
+        setAuthenticated(true);
+        setError("");
+        return;
+      }
+
+      setError(data.error || "Invalid password. Please try again.");
+      recaptchaRef.current?.reset();
+      setCaptchaToken(null);
+    } catch {
+      setError("Connection error. Please try again.");
     }
   };
 
@@ -76,6 +104,7 @@ export default function AdminModal({ open, onClose }: AdminModalProps) {
                 <Input
                   id="admin-password"
                   type="password"
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => {
                     setPassword(e.target.value);
@@ -86,7 +115,7 @@ export default function AdminModal({ open, onClose }: AdminModalProps) {
                 />
               </div>
 
-              {import.meta.env.VITE_RECAPTCHA_SITE_KEY && (
+              {captchaRequired && (
                 <div className="flex justify-center py-2">
                   <ReCAPTCHA
                     ref={recaptchaRef}
@@ -108,19 +137,11 @@ export default function AdminModal({ open, onClose }: AdminModalProps) {
                 <Button
                   type="submit"
                   className="flex-1"
-                  disabled={!captchaToken}
+                  disabled={captchaRequired ? !captchaToken : false}
                   data-testid="button-admin-login"
                 >
                   Login
                 </Button>
-                {/* <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => setPassword("demo123")}
-                  data-testid="button-fill-demo"
-                >
-                  Fill Demo
-                </Button> */}
               </div>
             </form>
           </div>
